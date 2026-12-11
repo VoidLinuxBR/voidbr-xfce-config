@@ -12,7 +12,9 @@ url="https://github.com/voidlinuxbr/${pkgname}"
 source=("git+${url}.git")
 md5sums=('SKIP')
 makedepends=()
-depends=()
+depends=(
+	voidbr-utils # voidbr-session-keyboard (teclado do /etc/rc.conf) e aba Idioma e região
+)
 
 package() {
 	cd "${srcdir}/${pkgname}"

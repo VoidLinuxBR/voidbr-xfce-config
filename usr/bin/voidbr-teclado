@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 #
 # voidbr-teclado - item "Teclado" do XFCE do VoidBR (X11 e Wayland)
-#   No X11 abre o xfce4-keyboard-settings. No Wayland (labwc) o teclado é do
-#   compositor e o app do XFCE não funciona: abre a aba Teclado do
-#   voidbr-xfce-tweaks, que grava ~/.config/xfce4/labwc/environment.
+#   O layout do teclado é o do sistema (/etc/rc.conf), fonte única do VoidBR,
+#   aplicado no login pelo voidbr-session-keyboard. No Wayland (labwc) o app do
+#   XFCE não funciona: abre a aba Idioma e região do voidbr-xfce-tweaks. No X11
+#   abre o xfce4-keyboard-settings (atalhos e repetição; o layout fica em
+#   "usar os padrões do sistema").
 #
 #   Chamado por ~/.local/share/applications/xfce4-keyboard-settings.desktop.
 
