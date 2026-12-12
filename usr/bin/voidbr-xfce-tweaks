@@ -3,7 +3,7 @@
 #
 #   voidbr-xfce-tweaks
 #   Created: sáb 24 out 2026 12:40:00 -04
-#   Altered: sáb 12 dez 2026 07:06:39 -04
+#   Altered: sáb 12 dez 2026 08:50:00 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, ChiliLinux Development Team <https://chililinux.com> <https://github.com/chililinux>
@@ -57,6 +57,8 @@
 #     são traduzidas no app (o log continua em pt_BR). A janela "Aparência (fonte)"
 #     não abria: parâmetros chamados "_" escondiam a função de tradução. Título
 #     da janela "VoidBR XFCE Tweaks", como nos outros voidbr-*-tweaks.
+#   - v1.9 (2026-12-12): Na aba "🌐 Idioma e região" a barra de botões de baixo
+#     some (cada parte da aba tem o próprio botão; eram dois "Aplicar").
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -125,7 +127,7 @@ gettext.bindtextdomain("voidbr-xfce-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-xfce-tweaks")
 _ = gettext.gettext
 
-VERSAO = "1.8"
+VERSAO = "1.9"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
 CACHE = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
@@ -1345,6 +1347,11 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         linha.append(self.botao_padrao)
         linha.append(self.botao_aplicar)
         caixa.append(linha)
+        # na aba "Idioma e região" cada parte tem o próprio botão: a barra daqui some lá
+        try:
+            voidbr_regiao_aba.esconder_na_aba(self.abas, self.pagina_teclado, linha)
+        except (NameError, AttributeError):
+            pass  # sem a aba, ou voidbr-utils antigo
 
         self.carregar_valores()
 
