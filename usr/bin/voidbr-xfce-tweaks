@@ -3,7 +3,7 @@
 #
 #   voidbr-xfce-tweaks
 #   Created: sáb 24 out 2026 12:40:00 -04
-#   Altered: qui 10 dez 2026 23:59:20 -04
+#   Altered: sáb 12 dez 2026 06:54:07 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, ChiliLinux Development Team <https://chililinux.com> <https://github.com/chililinux>
@@ -51,6 +51,10 @@
 #     única do VoidBR. O --corrigir (login) chama o voidbr-session-keyboard, que grava
 #     o environment do labwc (Wayland) ou roda o setxkbmap (X11). --teclado abre a
 #     aba nova.
+#   - v1.8 (2026-12-12): Internacionalização (gettext, domínio voidbr-xfce-tweaks):
+#     todos os textos em pt_BR traduzidos nos idiomas do VoidBR (dicionários do
+#     voidbr-utils/i18n). As decisões do voidbr-picom mostradas na barra de status
+#     são traduzidas no app (o log continua em pt_BR).
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -97,6 +101,7 @@ Arquivos que o app altera (sempre no usuário atual):
     xfconf: xfce4-panel, xfce4-terminal, xfwm4, xsettings
 """
 
+import gettext
 import gi
 import json
 import os
@@ -112,7 +117,13 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Pango", "1.0")
 from gi.repository import Gtk, GLib, Gio, Pango
 
-VERSAO = "1.7"
+# Tradução (gettext): textos em pt_BR, traduzidos por
+# /usr/share/locale/<idioma>/LC_MESSAGES/voidbr-xfce-tweaks.mo
+gettext.bindtextdomain("voidbr-xfce-tweaks", "/usr/share/locale")
+gettext.textdomain("voidbr-xfce-tweaks")
+_ = gettext.gettext
+
+VERSAO = "1.8"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
 CACHE = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
@@ -143,20 +154,20 @@ LABWC_SEMAFOROS = "close,iconify,max:"
 LABWC_TEMA_VOIDBR = "Tokyonight-Dark"     # tema escuro do labwc fora do Visual Mac
 
 APARENCIAS = [
-    ("Light", "☀️ Claro"),
-    ("Dark", "🌙 Escuro"),
+    ("Light", _("☀️ Claro")),
+    ("Dark", _("🌙 Escuro")),
 ]
 
 CORES_MAC = [
-    ("", "🔵 Padrão (azul do Mac)"),
-    ("blue", "🩵 Azul"),
-    ("purple", "🟣 Roxo"),
-    ("pink", "🩷 Rosa"),
-    ("red", "🔴 Vermelho"),
-    ("orange", "🟠 Laranja"),
-    ("yellow", "🟡 Amarelo"),
-    ("green", "🟢 Verde"),
-    ("grey", "⚪ Cinza"),
+    ("", _("🔵 Padrão (azul do Mac)")),
+    ("blue", _("🩵 Azul")),
+    ("purple", _("🟣 Roxo")),
+    ("pink", _("🩷 Rosa")),
+    ("red", _("🔴 Vermelho")),
+    ("orange", _("🟠 Laranja")),
+    ("yellow", _("🟡 Amarelo")),
+    ("green", _("🟢 Verde")),
+    ("grey", _("⚪ Cinza")),
 ]
 
 # Cores de fundo (barra, dock, menus) de cada aparência do visual Mac
@@ -173,18 +184,18 @@ INICIO_CSS = "/* >>> voidbr-xfce-tweaks */"
 FIM_CSS = "/* <<< voidbr-xfce-tweaks */"
 
 MODOS = [
-    ("auto", "🤖 Automático (picom se houver aceleração 3D)"),
-    ("picom", "✨ Picom sempre (blur, cantos, sombras)"),
-    ("xfwm4", "🪟 Compositor do xfwm4 (leve, sem blur)"),
-    ("nenhum", "⛔ Nenhum compositor"),
+    ("auto", _("🤖 Automático (picom se houver aceleração 3D)")),
+    ("picom", _("✨ Picom sempre (blur, cantos, sombras)")),
+    ("xfwm4", _("🪟 Compositor do xfwm4 (leve, sem blur)")),
+    ("nenhum", _("⛔ Nenhum compositor")),
 ]
 
 LAYOUTS = [
-    ("vertical-left", "Mestre à esquerda (novas à direita, como no Hyprland)"),
-    ("vertical-right", "Mestre à direita"),
-    ("horizontal-top", "Mestre em cima"),
-    ("horizontal-bottom", "Mestre embaixo"),
-    ("maximized", "Maximizado"),
+    ("vertical-left", _("Mestre à esquerda (novas à direita, como no Hyprland)")),
+    ("vertical-right", _("Mestre à direita")),
+    ("horizontal-top", _("Mestre em cima")),
+    ("horizontal-bottom", _("Mestre embaixo")),
+    ("maximized", _("Maximizado")),
 ]
 
 # Valores do skel do VoidBR (botão "Padrão VoidBR")
@@ -409,7 +420,7 @@ def xfconf_gravar(canal, prop, tipo, valor):
 
 def xfconf_gravar_rgba(canal, prop, valores):
     args = ["-c", canal, "-p", prop, "-n"]
-    for _ in valores:
+    for _v in valores:
         args += ["-t", "double"]
     for v in valores:
         args += ["-s", f"{v:.6f}"]
@@ -1053,7 +1064,7 @@ def pasta_downloads():
 def painel_mac(aparencia):
     xml_texto = ler_arquivo(os.path.join(MAC_DIR, "xfce4-panel.xml"))
     if not xml_texto:
-        raise OSError(f"layout Mac não encontrado em {MAC_DIR}")
+        raise OSError(_("layout Mac não encontrado em %s") % MAC_DIR)
     xml_texto = (xml_texto.replace("@DOWNLOAD@", pasta_downloads())
                  .replace("@DARK@", "true" if aparencia == "Dark" else "false"))
     painel_trocar(xml_texto, os.path.join(MAC_DIR, "panel"))
@@ -1112,7 +1123,7 @@ def mac_aplicar(v, estado):
     tema = nome_tema_mac(v["mac_aparencia"], v["mac_cor"])
     moldura = f"VoidBR-Mac-{v['mac_aparencia']}"
     if not os.path.isdir(os.path.join(TEMAS_DIR, tema)):
-        raise OSError(f"tema {tema} não instalado (pacote voidbr-mac-themes)")
+        raise OSError(_("tema %s não instalado (pacote voidbr-mac-themes)") % tema)
 
     if not estado["ativo"]:
         # primeira vez: guarda o visual atual para o "desligar" voltar a ele
@@ -1221,9 +1232,9 @@ class JanelaTweaks(Gtk.ApplicationWindow):
 
         fonte = Gtk.Box(spacing=0)
         fonte.add_css_class("linked")
-        self.b_menor = Gtk.Button(label="A−", tooltip_text="Diminuir a fonte (Ctrl -)")
-        self.b_escala = Gtk.Button(label="100%", tooltip_text="Tamanho normal (Ctrl 0)")
-        self.b_maior = Gtk.Button(label="A+", tooltip_text="Aumentar a fonte (Ctrl +)")
+        self.b_menor = Gtk.Button(label="A−", tooltip_text=_("Diminuir a fonte (Ctrl -)"))
+        self.b_escala = Gtk.Button(label="100%", tooltip_text=_("Tamanho normal (Ctrl 0)"))
+        self.b_maior = Gtk.Button(label="A+", tooltip_text=_("Aumentar a fonte (Ctrl +)"))
         for b, passo in ((self.b_menor, -1), (self.b_escala, 0), (self.b_maior, 1)):
             b.add_css_class("botao-fonte")
             b.connect("clicked", lambda _b, p=passo: self.mudar_fonte(p))
@@ -1231,8 +1242,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         cabecalho.pack_start(fonte)
 
         menu_modelo = Gio.Menu()
-        menu_modelo.append("🔤 Aparência (fonte)…", "win.aparencia")
-        menu_modelo.append("ℹ️ Sobre / Créditos", "win.sobre")
+        menu_modelo.append(_("🔤 Aparência (fonte)…"), "win.aparencia")
+        menu_modelo.append(_("ℹ️ Sobre / Créditos"), "win.sobre")
         botao_menu = Gtk.MenuButton()
         botao_menu.set_icon_name("open-menu-symbolic")
         botao_menu.set_menu_model(menu_modelo)
@@ -1243,9 +1254,9 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         acao_sobre.connect("activate", self.ao_clicar_sobre)
         self.add_action(acao_sobre)
         for nome, cb in (("aparencia", self.ao_clicar_aparencia),
-                         ("fonte_mais", lambda *_: self.mudar_fonte(1)),
-                         ("fonte_menos", lambda *_: self.mudar_fonte(-1)),
-                         ("fonte_normal", lambda *_: self.mudar_fonte(0))):
+                         ("fonte_mais", lambda *_a: self.mudar_fonte(1)),
+                         ("fonte_menos", lambda *_a: self.mudar_fonte(-1)),
+                         ("fonte_normal", lambda *_a: self.mudar_fonte(0))):
             acao = Gio.SimpleAction.new(nome, None)
             acao.connect("activate", cb)
             self.add_action(acao)
@@ -1265,19 +1276,19 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         titulo = Gtk.Label(label="🎨 VoidBR XFCE Tweaks", xalign=0)
         titulo.add_css_class("titulo-app")
         caixa.append(titulo)
-        sub = Gtk.Label(label="Efeitos, transparências, mosaico, moldura, escala, Visual Mac, idioma e região",
+        sub = Gtk.Label(label=_("Efeitos, transparências, mosaico, moldura, escala, Visual Mac, idioma e região"),
                         xalign=0)
         sub.add_css_class("subtitulo")
         caixa.append(sub)
 
         abas = self.abas = Gtk.Notebook()
         abas.set_vexpand(True)
-        abas.append_page(self._aba_efeitos(), Gtk.Label(label="✨ Efeitos"))
-        abas.append_page(self._aba_transparencia(), Gtk.Label(label="💧 Transparência"))
-        abas.append_page(self._aba_mosaico(), Gtk.Label(label="🧩 Mosaico"))
-        abas.append_page(self._aba_moldura(), Gtk.Label(label="🪟 Moldura"))
-        abas.append_page(self._aba_tela(), Gtk.Label(label="🖥️ Tela"))
-        abas.append_page(self._aba_mac(), Gtk.Label(label="🍎 Visual Mac"))
+        abas.append_page(self._aba_efeitos(), Gtk.Label(label=_("✨ Efeitos")))
+        abas.append_page(self._aba_transparencia(), Gtk.Label(label=_("💧 Transparência")))
+        abas.append_page(self._aba_mosaico(), Gtk.Label(label=_("🧩 Mosaico")))
+        abas.append_page(self._aba_moldura(), Gtk.Label(label=_("🪟 Moldura")))
+        abas.append_page(self._aba_tela(), Gtk.Label(label=_("🖥️ Tela")))
+        abas.append_page(self._aba_mac(), Gtk.Label(label=_("🍎 Visual Mac")))
         # aba "Idioma e região": vem do voidbr-utils (só aparece se ele estiver instalado);
         # cada parte tem o próprio botão, o ✅ Aplicar daqui não mexe nela
         self.pagina_teclado = None
@@ -1286,12 +1297,12 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             import voidbr_regiao_aba
             rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
             rolagem.set_child(voidbr_regiao_aba.criar_aba(self))
-            self.pagina_teclado = abas.append_page(rolagem, Gtk.Label(label="🌐 Idioma e região"))
+            self.pagina_teclado = abas.append_page(rolagem, Gtk.Label(label=_("🌐 Idioma e região")))
             abas.set_scrollable(True)
         except ImportError:
             pass  # sem o voidbr-utils novo: o app segue sem a aba
         except Exception as erro:  # noqa: BLE001 - erro na aba não derruba o app
-            print(f"aba Idioma e região desligada: {erro}", file=sys.stderr)
+            print(_("aba %s desligada: %s") % (_("🌐 Idioma e região"), erro), file=sys.stderr)
         # aba "Tela de login": vem do voidbr-sddm-themes (só aparece se ele estiver instalado)
         self.aba_login = None
         try:
@@ -1303,13 +1314,13 @@ class JanelaTweaks(Gtk.ApplicationWindow):
                 self.aba_login = voidbr_sddm_aba.criar_aba(self)
             rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
             rolagem.set_child(self.aba_login)
-            self.abas.append_page(rolagem, Gtk.Label(label="🔐 Tela de login"))
+            self.abas.append_page(rolagem, Gtk.Label(label=_("🔐 Tela de login")))
             self.abas.set_scrollable(True)
         except ImportError:
             pass  # sem o voidbr-sddm-themes: o app segue sem a aba
         except Exception as erro:  # noqa: BLE001 - erro na aba não derruba o app
             self.aba_login = None
-            print(f"aba Tela de login desligada: {erro}", file=sys.stderr)
+            print(_("aba %s desligada: %s") % (_("🔐 Tela de login"), erro), file=sys.stderr)
         caixa.append(abas)
 
         # --- Status ---
@@ -1323,10 +1334,10 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         # --- Botões ---
         linha = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         linha.set_halign(Gtk.Align.END)
-        self.botao_padrao = Gtk.Button(label="↩️ Padrão VoidBR")
+        self.botao_padrao = Gtk.Button(label=_("↩️ Padrão VoidBR"))
         self.botao_padrao.add_css_class("botao-laranja")
         self.botao_padrao.connect("clicked", self.ao_clicar_padrao)
-        self.botao_aplicar = Gtk.Button(label="✅ Aplicar")
+        self.botao_aplicar = Gtk.Button(label=_("✅ Aplicar"))
         self.botao_aplicar.add_css_class("botao-verde")
         self.botao_aplicar.connect("clicked", self.ao_clicar_aplicar)
         linha.append(self.botao_padrao)
@@ -1391,48 +1402,48 @@ class JanelaTweaks(Gtk.ApplicationWindow):
 
     def _aba_efeitos(self):
         g = self._grade()
-        self.dd_modo = self._lista(g, "Compositor", [t for _, t in MODOS],
-                                   "Automático: usa o picom quando há aceleração 3D "
-                                   "(máquina real ou VM com virgl) e o xfwm4 quando não há.")
-        self.esc_blur = self._escala(g, "Desfoque (blur)", 0, 20, 1, "",
-                                     "0 desliga o desfoque.")
-        self.esc_raio = self._escala(g, "Cantos arredondados", 0, 30, 1, " px")
-        self.sw_sombras = self._chave(g, "Sombras")
-        self.sw_fade = self._chave(g, "Animação ao abrir/fechar")
+        self.dd_modo = self._lista(g, _("Compositor"), [t for _k, t in MODOS],
+                                   _("Automático: usa o picom quando há aceleração 3D "
+                                   "(máquina real ou VM com virgl) e o xfwm4 quando não há."))
+        self.esc_blur = self._escala(g, _("Desfoque (blur)"), 0, 20, 1, "",
+                                     _("0 desliga o desfoque."))
+        self.esc_raio = self._escala(g, _("Cantos arredondados"), 0, 30, 1, " px")
+        self.sw_sombras = self._chave(g, _("Sombras"))
+        self.sw_fade = self._chave(g, _("Animação ao abrir/fechar"))
         return g
 
     def _aba_transparencia(self):
         g = self._grade()
-        self.esc_foco = self._escala(g, "Janela em foco", 50, 100, 1, " %",
-                                     "100 % = opaca. Navegadores, vídeo, GIMP/Inkscape, "
-                                     "terminal e tela cheia ficam sempre opacos.")
-        self.esc_fundo = self._escala(g, "Janelas de fundo", 50, 100, 1, " %")
-        self.esc_painel = self._escala(g, "Painel", 0, 100, 1, " %")
-        self.esc_menus = self._escala(g, "Menus e dicas", 30, 100, 1, " %",
-                                      "Vale para menus abertos depois de aplicar.")
-        self.esc_whisker = self._escala(g, "Menu Whisker", 30, 100, 1, " %")
-        self.esc_terminal = self._escala(g, "Terminal", 30, 100, 1, " %",
-                                         "O texto do terminal continua nítido.")
+        self.esc_foco = self._escala(g, _("Janela em foco"), 50, 100, 1, " %",
+                                     _("100 % = opaca. Navegadores, vídeo, GIMP/Inkscape, "
+                                     "terminal e tela cheia ficam sempre opacos."))
+        self.esc_fundo = self._escala(g, _("Janelas de fundo"), 50, 100, 1, " %")
+        self.esc_painel = self._escala(g, _("Painel"), 0, 100, 1, " %")
+        self.esc_menus = self._escala(g, _("Menus e dicas"), 30, 100, 1, " %",
+                                      _("Vale para menus abertos depois de aplicar."))
+        self.esc_whisker = self._escala(g, _("Menu Whisker"), 30, 100, 1, " %")
+        self.esc_terminal = self._escala(g, _("Terminal"), 30, 100, 1, " %",
+                                         _("O texto do terminal continua nítido."))
         return g
 
     def _aba_mosaico(self):
         g = self._grade()
-        self.sw_tiling = self._chave(g, "Mosaico (cortile)",
-                                     "Vem desligado de fábrica. Ao ligar aqui, vale agora e "
+        self.sw_tiling = self._chave(g, _("Mosaico (cortile)"),
+                                     _("Vem desligado de fábrica. Ao ligar aqui, vale agora e "
                                      "nos próximos logins. Pelo terminal: voidbr-tiling on "
                                      "(liga), voidbr-tiling off (desliga) e voidbr-tiling "
-                                     "status (mostra o estado).")
-        self.dd_layout = self._lista(g, "Layout inicial", [t for _, t in LAYOUTS],
-                                     "Ao trocar, todas as áreas de trabalho passam a usar o "
+                                     "status (mostra o estado)."))
+        self.dd_layout = self._lista(g, _("Layout inicial"), [t for _k, t in LAYOUTS],
+                                     _("Ao trocar, todas as áreas de trabalho passam a usar o "
                                      "novo layout. Maximizar uma janela (ou Ctrl+Shift+Espaço) "
-                                     "empilha a área toda; Ctrl+Shift+← volta ao lado a lado.")
-        self.esc_espaco = self._escala(g, "Espaço entre janelas", 0, 40, 1, " px")
+                                     "empilha a área toda; Ctrl+Shift+← volta ao lado a lado."))
+        self.esc_espaco = self._escala(g, _("Espaço entre janelas"), 0, 40, 1, " px")
         atalhos = Gtk.Label(xalign=0)
         atalhos.add_css_class("dica")
         atalhos.set_markup(
-            "<b>Atalhos do cortile</b> (só com o mosaico ligado)\n"
-            "Ctrl+Shift+T  liga/desliga   •   Ctrl+Shift+setas  muda o layout\n"
-            "Ctrl+Shift+PgUp/PgDn  alterna layouts   •   Ctrl+Shift+BackSpace  reinicia proporções"
+            _("<b>Atalhos do cortile</b> (só com o mosaico ligado)\n"
+              "Ctrl+Shift+T  liga/desliga   •   Ctrl+Shift+setas  muda o layout\n"
+              "Ctrl+Shift+PgUp/PgDn  alterna layouts   •   Ctrl+Shift+BackSpace  reinicia proporções")
         )
         g.attach(atalhos, 0, g._linha, 3, 1)
         return g
@@ -1440,41 +1451,41 @@ class JanelaTweaks(Gtk.ApplicationWindow):
     def _aba_moldura(self):
         g = self._grade()
         self.temas = listar_temas_xfwm4()
-        self.dd_tema = self._lista(g, "Tema do xfwm4", self.temas or ["(nenhum tema encontrado)"],
-                                   "Moldura e barra de título das janelas. "
+        self.dd_tema = self._lista(g, _("Tema do xfwm4"), self.temas or [_("(nenhum tema encontrado)")],
+                                   _("Moldura e barra de título das janelas. "
                                    "Muda na hora, sem reiniciar a sessão. "
-                                   "Com o Visual Mac ligado, a moldura é a dele.")
+                                   "Com o Visual Mac ligado, a moldura é a dele."))
         return g
 
     def _aba_tela(self):
         g = self._grade()
-        self.esc_escala = self._escala(g, "Escala da interface", TELA_MIN, TELA_MAX, 10, " %",
-                                       "Aumenta tudo na tela: janelas, painel, textos e ícones "
+        self.esc_escala = self._escala(g, _("Escala da interface"), TELA_MIN, TELA_MAX, 10, " %",
+                                       _("Aumenta tudo na tela: janelas, painel, textos e ícones "
                                        "(útil em telas de alta resolução). Vale para todas as "
                                        "telas. No X11, fora de 100 % e 200 % a imagem pode "
-                                       "ficar um pouco borrada.")
+                                       "ficar um pouco borrada."))
         return g
 
     def _aba_mac(self):
         g = self._grade()
-        self.sw_mac = self._chave(g, "Visual Mac",
-                                  "Tema estilo macOS (claro ou escuro), botões semáforo à "
+        self.sw_mac = self._chave(g, _("Visual Mac"),
+                                  _("Tema estilo macOS (claro ou escuro), botões semáforo à "
                                   "esquerda e cantos arredondados, no X11 e no Wayland. "
-                                  "Desligar volta ao visual de antes.")
-        self.dd_aparencia = self._lista(g, "Aparência", [t for _, t in APARENCIAS])
-        self.dd_cor = self._lista(g, "Cor de destaque", [t for _, t in CORES_MAC],
-                                  "Seleções, botões principais e chaves ligadas.")
-        self.sw_layout_mac = self._chave(g, "Barra no topo + dock",
-                                         "Troca os painéis pelo layout do Mac: barra fina no "
+                                  "Desligar volta ao visual de antes."))
+        self.dd_aparencia = self._lista(g, _("Aparência"), [t for _k, t in APARENCIAS])
+        self.dd_cor = self._lista(g, _("Cor de destaque"), [t for _k, t in CORES_MAC],
+                                  _("Seleções, botões principais e chaves ligadas."))
+        self.sw_layout_mac = self._chave(g, _("Barra no topo + dock"),
+                                         _("Troca os painéis pelo layout do Mac: barra fina no "
                                          "topo e dock centralizada embaixo, com Downloads e "
                                          "Lixeira. Seus painéis ficam guardados e voltam ao "
-                                         "desligar.")
+                                         "desligar."))
         if not temas_mac_instalados():
             aviso = Gtk.Label(xalign=0)
             aviso.add_css_class("dica")
             aviso.set_wrap(True)
-            aviso.set_markup("⚠️ <b>Temas não instalados.</b> Instale o pacote "
-                             "<b>voidbr-mac-themes</b> para usar o Visual Mac.")
+            aviso.set_markup(_("⚠️ <b>Temas não instalados.</b> Instale o pacote "
+                             "<b>voidbr-mac-themes</b> para usar o Visual Mac."))
             g.attach(aviso, 0, g._linha, 3, 1)
             g._linha += 1
             self.sw_mac.set_sensitive(False)
@@ -1587,19 +1598,23 @@ class JanelaTweaks(Gtk.ApplicationWindow):
 
     def _resumo_compositor(self):
         if sessao_wayland():
-            return ("🌊 Sessão Wayland (labwc): cantos, sombras e moldura vão para o labwc; "
-                    "desfoque, transparência de janelas e mosaico são só do X11.")
+            return (_("🌊 Sessão Wayland (labwc): cantos, sombras e moldura vão para o labwc; "
+                    "desfoque, transparência de janelas e mosaico são só do X11."))
         log = ler_arquivo(LOG_PICOM).strip().splitlines()
         decisao = next((linha for linha in reversed(log) if linha.startswith("->")), "")
         rodando = subprocess.run(["pgrep", "-x", "picom"], capture_output=True).returncode == 0
-        partes = ["✨ picom rodando" if rodando else "🪟 picom parado"]
+        partes = [_("✨ picom rodando") if rodando else _("🪟 picom parado")]
         if decisao:
-            partes.append(f"última decisão do voidbr-picom: {decisao[2:].strip()}")
+            # o log do voidbr-picom é em pt_BR: as decisões conhecidas são traduzidas aqui
+            decisao = decisao[2:].strip()
+            decisao = {"compositor do xfwm4": _("compositor do xfwm4"),
+                       "sem compositor": _("sem compositor")}.get(decisao, decisao)
+            partes.append(_("última decisão do voidbr-picom: %s") % decisao)
         return "   •   ".join(partes)
 
     def ao_clicar_padrao(self, botao):
         self._mostrar(PADRAO)
-        self.label_status.set_text("↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar.")
+        self.label_status.set_text(_("↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."))
 
     def status(self, texto):
         """Linha de status (a aba "Tela de login" também escreve aqui)."""
@@ -1614,7 +1629,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         v = self._coletar()
         self.botao_aplicar.set_sensitive(False)
         self.botao_padrao.set_sensitive(False)
-        self.label_status.set_text("⏳ Aplicando…")
+        self.label_status.set_text(_("⏳ Aplicando…"))
         threading.Thread(target=self._aplicar, args=(v,), daemon=True).start()
 
     def _aplicar(self, v):
@@ -1632,7 +1647,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             elif estado["ativo"]:
                 v["tema"] = mac_desligar(estado) or v["tema"]
         except (OSError, ET.ParseError) as e:
-            erros.append(f"visual Mac: {e}")
+            erros.append(_("visual Mac: %s") % e)
 
         if not wayland:
             try:
@@ -1651,7 +1666,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             try:
                 escala_gravar(v["escala"])
             except OSError as e:
-                erros.append(f"escala: {e}")
+                erros.append(_("escala: %s") % e)
 
         try:
             for pid in ids_paineis():
@@ -1709,9 +1724,9 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         if erros:
             self.label_status.set_text("❌ " + " | ".join(erros))
         else:
-            texto = "✅ Aplicado.   •   " + self._resumo_compositor()
+            texto = _("✅ Aplicado.") + "   •   " + self._resumo_compositor()
             if getattr(self.aba_login, "ocupado", False):
-                texto += "   •   🔐 Tela de login: esperando a senha de administrador…"
+                texto += "   •   " + _("🔐 Tela de login: esperando a senha de administrador…")
             self.label_status.set_text(texto)
         return False
 
@@ -1762,20 +1777,20 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         sistema = Gtk.Settings.get_default().props.gtk_font_name or "Sans 11"
         familias = sorted({f.get_name() for f in self.get_pango_context().list_families()},
                           key=str.lower)
-        opcoes = ["Padrão do sistema"] + familias
+        opcoes = [_("Padrão do sistema")] + familias
         escolha = [self.familia]
 
-        dlg = Gtk.Window(title="Aparência", transient_for=self, modal=True,
+        dlg = Gtk.Window(title=_("Aparência"), transient_for=self, modal=True,
                          default_width=520, resizable=False)
         dlg.add_css_class("aparencia")
         caixa = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         for lado in ("top", "bottom", "start", "end"):
             getattr(caixa, f"set_margin_{lado}")(18)
-        titulo = Gtk.Label(label="🔤 Aparência", xalign=0)
+        titulo = Gtk.Label(label=_("🔤 Aparência"), xalign=0)
         titulo.add_css_class("titulo-app")
         caixa.append(titulo)
-        texto = Gtk.Label(label="Fonte do VoidBR XFCE Tweaks (o tamanho continua nos botões "
-                                "A− / A+). Escolha olhando o exemplo e clique em Salvar.",
+        texto = Gtk.Label(label=_("Fonte do VoidBR XFCE Tweaks (o tamanho continua nos botões "
+                                "A− / A+). Escolha olhando o exemplo e clique em Salvar."),
                           xalign=0, wrap=True)
         texto.add_css_class("dica")
         caixa.append(texto)
@@ -1791,8 +1806,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         caixa.append(linha)
 
         # exemplo com a fonte escolhida (só este rótulo muda)
-        previa = Gtk.Label(label="Efeitos, transparências, mosaico e Visual Mac.\n"
-                                 "0123456789  áéíóú çãõ  ABC abc", xalign=0, wrap=True,
+        previa = Gtk.Label(label=_("Efeitos, transparências, mosaico e Visual Mac.\n"
+                                 "0123456789  áéíóú çãõ  ABC abc"), xalign=0, wrap=True,
                            max_width_chars=56, height_request=56, hexpand=True)
         previa.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
         quadro = Gtk.Box()
@@ -1811,7 +1826,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             if fam:
                 attrs.insert(Pango.attr_family_new(fam))
             previa.set_attributes(attrs)
-            info.set_markup(f"Em uso agora: <b>{GLib.markup_escape_text(self.familia or 'padrão do sistema')}</b>"
+            info.set_markup(_("Em uso agora: <b>%s</b>")
+                            % GLib.markup_escape_text(self.familia or _("padrão do sistema"))
                             + ("" if self.familia else f" ({GLib.markup_escape_text(sistema)})"))
         lista.connect("notify::selected", ao_mudar)
         ao_mudar()
@@ -1820,17 +1836,17 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             try:
                 gravar_prefs_app(font_family=escolha[0])
             except OSError as e:
-                info.set_text(f"❌ Não foi possível salvar: {e}")
+                info.set_text(_("❌ Não foi possível salvar: %s") % e)
                 return
             self.familia = escolha[0]
             self.aplicar_fonte()
             dlg.close()
 
         botoes = Gtk.Box(spacing=8, homogeneous=True)
-        cancelar = Gtk.Button(label="❌ Cancelar")
+        cancelar = Gtk.Button(label=_("❌ Cancelar"))
         cancelar.add_css_class("botao-cinza")
-        cancelar.connect("clicked", lambda *_: dlg.close())
-        gravar = Gtk.Button(label="💾 Salvar")
+        cancelar.connect("clicked", lambda *_a: dlg.close())
+        gravar = Gtk.Button(label=_("💾 Salvar"))
         gravar.add_css_class("botao-verde")
         gravar.connect("clicked", salvar)
         botoes.append(cancelar)
@@ -1845,9 +1861,9 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         sobre.set_modal(True)
         sobre.set_program_name("VoidBR XFCE Tweaks")
         sobre.set_version(VERSAO)
-        sobre.set_comments("Ajustes visuais do VoidBR XFCE:\n"
+        sobre.set_comments(_("Ajustes visuais do VoidBR XFCE:\n"
                            "picom, transparências, cortile, tema da moldura\n"
-                           "Visual Mac (X11 e Wayland) e teclado (Wayland).")
+                           "Visual Mac (X11 e Wayland), escala, idioma e região."))
         sobre.set_authors(["Vilmar Catafesta <vcatafesta@gmail.com>"])
         sobre.set_copyright("© 2026 Vilmar Catafesta")
         sobre.set_website("https://voidbr.org")
@@ -1864,7 +1880,7 @@ class AppTweaks(Gtk.Application):
         self.abrir_teclado = False
         # "app.teclado": usado pelo --teclado quando o app já está aberto
         acao = Gio.SimpleAction.new("teclado", None)
-        acao.connect("activate", lambda *_: self._mostrar_teclado())
+        acao.connect("activate", lambda *_a: self._mostrar_teclado())
         self.add_action(acao)
 
     def _mostrar_teclado(self):
@@ -1884,7 +1900,7 @@ if __name__ == "__main__":
     if "--reset-font" in sys.argv[1:]:
         # escape caso uma fonte deixe a janela ilegível
         gravar_prefs_app(font_family="", font_scale=1.0)
-        print("voidbr-xfce-tweaks: fonte voltou ao padrão do sistema")
+        print("voidbr-xfce-tweaks: " + _("fonte voltou ao padrão do sistema"))
     if "--corrigir" in sys.argv[1:]:
         # sem janela: correções de login (voidbr-mac-sessao)
         for feito in corrigir_sessao() + [escala_no_login(), teclado_do_sistema()]:

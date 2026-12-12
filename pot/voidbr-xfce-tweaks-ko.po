@@ -1,0 +1,427 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-xfce-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-xfce-tweaks\n"
+"POT-Creation-Date: 2026-12-12 06:45-0400\n"
+"PO-Revision-Date: 2026-12-12 06:45-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: ko <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/bin/voidbr-xfce-tweaks:153
+msgid "☀️ Claro"
+msgstr "☀️ 밝게"
+
+#: usr/bin/voidbr-xfce-tweaks:154
+msgid "🌙 Escuro"
+msgstr "🌙 어둡게"
+
+#: usr/bin/voidbr-xfce-tweaks:158
+msgid "🔵 Padrão (azul do Mac)"
+msgstr "🔵 기본값 (Mac 파랑)"
+
+#: usr/bin/voidbr-xfce-tweaks:159
+msgid "🩵 Azul"
+msgstr "🩵 파랑"
+
+#: usr/bin/voidbr-xfce-tweaks:160
+msgid "🟣 Roxo"
+msgstr "🟣 보라"
+
+#: usr/bin/voidbr-xfce-tweaks:161
+msgid "🩷 Rosa"
+msgstr "🩷 분홍"
+
+#: usr/bin/voidbr-xfce-tweaks:162
+msgid "🔴 Vermelho"
+msgstr "🔴 빨강"
+
+#: usr/bin/voidbr-xfce-tweaks:163
+msgid "🟠 Laranja"
+msgstr "🟠 주황"
+
+#: usr/bin/voidbr-xfce-tweaks:164
+msgid "🟡 Amarelo"
+msgstr "🟡 노랑"
+
+#: usr/bin/voidbr-xfce-tweaks:165
+msgid "🟢 Verde"
+msgstr "🟢 초록"
+
+#: usr/bin/voidbr-xfce-tweaks:166
+msgid "⚪ Cinza"
+msgstr "⚪ 회색"
+
+#: usr/bin/voidbr-xfce-tweaks:183
+msgid "🤖 Automático (picom se houver aceleração 3D)"
+msgstr "🤖 자동 (3D 가속이 있으면 picom)"
+
+#: usr/bin/voidbr-xfce-tweaks:184
+msgid "✨ Picom sempre (blur, cantos, sombras)"
+msgstr "✨ 항상 picom (흐림, 모서리, 그림자)"
+
+#: usr/bin/voidbr-xfce-tweaks:185
+msgid "🪟 Compositor do xfwm4 (leve, sem blur)"
+msgstr "🪟 xfwm4 컴포지터 (가벼움, 흐림 없음)"
+
+#: usr/bin/voidbr-xfce-tweaks:186
+msgid "⛔ Nenhum compositor"
+msgstr "⛔ 컴포지터 없음"
+
+#: usr/bin/voidbr-xfce-tweaks:190
+msgid "Mestre à esquerda (novas à direita, como no Hyprland)"
+msgstr "주 창 왼쪽 (새 창은 오른쪽, Hyprland처럼)"
+
+#: usr/bin/voidbr-xfce-tweaks:191
+msgid "Mestre à direita"
+msgstr "주 창 오른쪽"
+
+#: usr/bin/voidbr-xfce-tweaks:192
+msgid "Mestre em cima"
+msgstr "주 창 위쪽"
+
+#: usr/bin/voidbr-xfce-tweaks:193
+msgid "Mestre embaixo"
+msgstr "주 창 아래쪽"
+
+#: usr/bin/voidbr-xfce-tweaks:194
+msgid "Maximizado"
+msgstr "최대화"
+
+#: usr/bin/voidbr-xfce-tweaks:1063
+#, python-format
+msgid "layout Mac não encontrado em %s"
+msgstr "%s에서 Mac 배치를 찾을 수 없습니다"
+
+#: usr/bin/voidbr-xfce-tweaks:1122
+#, python-format
+msgid "tema %s não instalado (pacote voidbr-mac-themes)"
+msgstr "테마 %s이(가) 설치되지 않았습니다 (voidbr-mac-themes 패키지)"
+
+#: usr/bin/voidbr-xfce-tweaks:1231
+msgid "Diminuir a fonte (Ctrl -)"
+msgstr "글꼴 작게 (Ctrl -)"
+
+#: usr/bin/voidbr-xfce-tweaks:1232
+msgid "Tamanho normal (Ctrl 0)"
+msgstr "기본 크기 (Ctrl 0)"
+
+#: usr/bin/voidbr-xfce-tweaks:1233
+msgid "Aumentar a fonte (Ctrl +)"
+msgstr "글꼴 크게 (Ctrl +)"
+
+#: usr/bin/voidbr-xfce-tweaks:1241
+msgid "🔤 Aparência (fonte)…"
+msgstr "🔤 모양 (글꼴)…"
+
+#: usr/bin/voidbr-xfce-tweaks:1242
+msgid "ℹ️ Sobre / Créditos"
+msgstr "ℹ️ 정보 / 만든 사람"
+
+#: usr/bin/voidbr-xfce-tweaks:1275
+msgid "Efeitos, transparências, mosaico, moldura, escala, Visual Mac, idioma e região"
+msgstr "효과, 투명도, 타일, 테두리, 배율, Mac 스타일, 언어 및 지역"
+
+#: usr/bin/voidbr-xfce-tweaks:1282
+msgid "✨ Efeitos"
+msgstr "✨ 효과"
+
+#: usr/bin/voidbr-xfce-tweaks:1283
+msgid "💧 Transparência"
+msgstr "💧 투명도"
+
+#: usr/bin/voidbr-xfce-tweaks:1284
+msgid "🧩 Mosaico"
+msgstr "🧩 타일"
+
+#: usr/bin/voidbr-xfce-tweaks:1285
+msgid "🪟 Moldura"
+msgstr "🪟 테두리"
+
+#: usr/bin/voidbr-xfce-tweaks:1286
+msgid "🖥️ Tela"
+msgstr "🖥️ 화면"
+
+#: usr/bin/voidbr-xfce-tweaks:1287
+msgid "🍎 Visual Mac"
+msgstr "🍎 Mac 스타일"
+
+#: usr/bin/voidbr-xfce-tweaks:1296 usr/bin/voidbr-xfce-tweaks:1301
+msgid "🌐 Idioma e região"
+msgstr "🌐 언어 및 지역"
+
+#: usr/bin/voidbr-xfce-tweaks:1301 usr/bin/voidbr-xfce-tweaks:1319
+#, python-format
+msgid "aba %s desligada: %s"
+msgstr "탭 %s 꺼짐: %s"
+
+#: usr/bin/voidbr-xfce-tweaks:1313 usr/bin/voidbr-xfce-tweaks:1319
+msgid "🔐 Tela de login"
+msgstr "🔐 로그인 화면"
+
+#: usr/bin/voidbr-xfce-tweaks:1333
+msgid "↩️ Padrão VoidBR"
+msgstr "↩️ VoidBR 기본값"
+
+#: usr/bin/voidbr-xfce-tweaks:1336
+msgid "✅ Aplicar"
+msgstr "✅ 적용"
+
+#: usr/bin/voidbr-xfce-tweaks:1401
+msgid "Compositor"
+msgstr "컴포지터"
+
+#: usr/bin/voidbr-xfce-tweaks:1402
+msgid "Automático: usa o picom quando há aceleração 3D (máquina real ou VM com virgl) e o xfwm4 quando não há."
+msgstr "자동: 3D 가속이 있으면(실제 컴퓨터 또는 virgl이 있는 VM) picom을, 없으면 xfwm4를 사용합니다."
+
+#: usr/bin/voidbr-xfce-tweaks:1404
+msgid "Desfoque (blur)"
+msgstr "흐림 (blur)"
+
+#: usr/bin/voidbr-xfce-tweaks:1405
+msgid "0 desliga o desfoque."
+msgstr "0이면 흐림 효과를 끕니다."
+
+#: usr/bin/voidbr-xfce-tweaks:1406
+msgid "Cantos arredondados"
+msgstr "둥근 모서리"
+
+#: usr/bin/voidbr-xfce-tweaks:1407
+msgid "Sombras"
+msgstr "그림자"
+
+#: usr/bin/voidbr-xfce-tweaks:1408
+msgid "Animação ao abrir/fechar"
+msgstr "열기/닫기 애니메이션"
+
+#: usr/bin/voidbr-xfce-tweaks:1413
+msgid "Janela em foco"
+msgstr "포커스된 창"
+
+#: usr/bin/voidbr-xfce-tweaks:1414
+msgid "100 % = opaca. Navegadores, vídeo, GIMP/Inkscape, terminal e tela cheia ficam sempre opacos."
+msgstr "100 % = 불투명. 브라우저, 동영상, GIMP/Inkscape, 터미널, 전체 화면은 항상 불투명합니다."
+
+#: usr/bin/voidbr-xfce-tweaks:1416
+msgid "Janelas de fundo"
+msgstr "배경 창"
+
+#: usr/bin/voidbr-xfce-tweaks:1417
+msgid "Painel"
+msgstr "패널"
+
+#: usr/bin/voidbr-xfce-tweaks:1418
+msgid "Menus e dicas"
+msgstr "메뉴와 도움말"
+
+#: usr/bin/voidbr-xfce-tweaks:1419
+msgid "Vale para menus abertos depois de aplicar."
+msgstr "적용한 뒤에 연 메뉴부터 반영됩니다."
+
+#: usr/bin/voidbr-xfce-tweaks:1420
+msgid "Menu Whisker"
+msgstr "Whisker 메뉴"
+
+#: usr/bin/voidbr-xfce-tweaks:1421
+msgid "Terminal"
+msgstr "터미널"
+
+#: usr/bin/voidbr-xfce-tweaks:1422
+msgid "O texto do terminal continua nítido."
+msgstr "터미널 글자는 선명하게 유지됩니다."
+
+#: usr/bin/voidbr-xfce-tweaks:1427
+msgid "Mosaico (cortile)"
+msgstr "타일 (cortile)"
+
+#: usr/bin/voidbr-xfce-tweaks:1428
+msgid "Vem desligado de fábrica. Ao ligar aqui, vale agora e nos próximos logins. Pelo terminal: voidbr-tiling on (liga), voidbr-tiling off (desliga) e voidbr-tiling status (mostra o estado)."
+msgstr "기본값은 꺼짐입니다. 여기서 켜면 지금부터, 그리고 다음 로그인부터 적용됩니다. 터미널: voidbr-tiling on(켜기), voidbr-tiling off(끄기), voidbr-tiling status(상태 표시)."
+
+#: usr/bin/voidbr-xfce-tweaks:1432
+msgid "Layout inicial"
+msgstr "초기 배치"
+
+#: usr/bin/voidbr-xfce-tweaks:1433
+msgid "Ao trocar, todas as áreas de trabalho passam a usar o novo layout. Maximizar uma janela (ou Ctrl+Shift+Espaço) empilha a área toda; Ctrl+Shift+← volta ao lado a lado."
+msgstr "바꾸면 모든 작업 공간이 새 배치를 사용합니다. 창을 최대화하면(또는 Ctrl+Shift+Space) 작업 공간 전체가 쌓이고, Ctrl+Shift+←로 나란히 보기로 돌아갑니다."
+
+#: usr/bin/voidbr-xfce-tweaks:1436
+msgid "Espaço entre janelas"
+msgstr "창 사이 간격"
+
+#: usr/bin/voidbr-xfce-tweaks:1440
+msgid ""
+"<b>Atalhos do cortile</b> (só com o mosaico ligado)\n"
+"Ctrl+Shift+T  liga/desliga   •   Ctrl+Shift+setas  muda o layout\n"
+"Ctrl+Shift+PgUp/PgDn  alterna layouts   •   Ctrl+Shift+BackSpace  reinicia proporções"
+msgstr ""
+"<b>cortile 단축키</b> (타일 모드가 켜져 있을 때만)\n"
+"Ctrl+Shift+T  켜기/끄기   •   Ctrl+Shift+화살표  배치 변경\n"
+"Ctrl+Shift+PgUp/PgDn  배치 전환   •   Ctrl+Shift+BackSpace  비율 초기화"
+
+#: usr/bin/voidbr-xfce-tweaks:1450
+msgid "Tema do xfwm4"
+msgstr "xfwm4 테마"
+
+#: usr/bin/voidbr-xfce-tweaks:1450
+msgid "(nenhum tema encontrado)"
+msgstr "(테마를 찾지 못함)"
+
+#: usr/bin/voidbr-xfce-tweaks:1451
+msgid "Moldura e barra de título das janelas. Muda na hora, sem reiniciar a sessão. Com o Visual Mac ligado, a moldura é a dele."
+msgstr "창 테두리와 제목 표시줄. 세션을 다시 시작하지 않고 바로 바뀝니다. Mac 스타일을 켜면 그 테두리를 씁니다."
+
+#: usr/bin/voidbr-xfce-tweaks:1458
+msgid "Escala da interface"
+msgstr "인터페이스 배율"
+
+#: usr/bin/voidbr-xfce-tweaks:1459
+msgid "Aumenta tudo na tela: janelas, painel, textos e ícones (útil em telas de alta resolução). Vale para todas as telas. No X11, fora de 100 % e 200 % a imagem pode ficar um pouco borrada."
+msgstr "창, 패널, 글자, 아이콘 등 화면의 모든 것을 키웁니다(고해상도 화면에 유용). 모든 화면에 적용됩니다. X11에서는 100 %와 200 % 외의 값에서 약간 흐릿할 수 있습니다."
+
+#: usr/bin/voidbr-xfce-tweaks:1467
+msgid "Visual Mac"
+msgstr "Mac 스타일"
+
+#: usr/bin/voidbr-xfce-tweaks:1468
+msgid "Tema estilo macOS (claro ou escuro), botões semáforo à esquerda e cantos arredondados, no X11 e no Wayland. Desligar volta ao visual de antes."
+msgstr "macOS 스타일 테마(밝게 또는 어둡게), 왼쪽 신호등 버튼과 둥근 모서리, X11과 Wayland 모두 지원. 끄면 이전 모양으로 돌아갑니다."
+
+#: usr/bin/voidbr-xfce-tweaks:1471 usr/bin/voidbr-xfce-tweaks:1779
+msgid "Aparência"
+msgstr "모양"
+
+#: usr/bin/voidbr-xfce-tweaks:1472
+msgid "Cor de destaque"
+msgstr "강조 색상"
+
+#: usr/bin/voidbr-xfce-tweaks:1473
+msgid "Seleções, botões principais e chaves ligadas."
+msgstr "선택 영역, 주요 버튼, 켜진 스위치."
+
+#: usr/bin/voidbr-xfce-tweaks:1474
+msgid "Barra no topo + dock"
+msgstr "상단 바 + 독"
+
+#: usr/bin/voidbr-xfce-tweaks:1475
+msgid "Troca os painéis pelo layout do Mac: barra fina no topo e dock centralizada embaixo, com Downloads e Lixeira. Seus painéis ficam guardados e voltam ao desligar."
+msgstr "패널을 Mac 배치로 바꿉니다: 위쪽에 얇은 바, 아래 가운데에 독(다운로드와 휴지통 포함). 기존 패널은 보관되었다가 끄면 돌아옵니다."
+
+#: usr/bin/voidbr-xfce-tweaks:1483
+msgid "⚠️ <b>Temas não instalados.</b> Instale o pacote <b>voidbr-mac-themes</b> para usar o Visual Mac."
+msgstr "⚠️ <b>테마가 설치되지 않았습니다.</b> Mac 스타일을 쓰려면 <b>voidbr-mac-themes</b> 패키지를 설치하세요."
+
+#: usr/bin/voidbr-xfce-tweaks:1597
+msgid "🌊 Sessão Wayland (labwc): cantos, sombras e moldura vão para o labwc; desfoque, transparência de janelas e mosaico são só do X11."
+msgstr "🌊 Wayland 세션 (labwc): 모서리, 그림자, 테두리는 labwc가 맡고, 흐림, 창 투명도, 타일은 X11 전용입니다."
+
+#: usr/bin/voidbr-xfce-tweaks:1602
+msgid "✨ picom rodando"
+msgstr "✨ picom 실행 중"
+
+#: usr/bin/voidbr-xfce-tweaks:1602
+msgid "🪟 picom parado"
+msgstr "🪟 picom 중지됨"
+
+#: usr/bin/voidbr-xfce-tweaks:1606
+msgid "compositor do xfwm4"
+msgstr "xfwm4 컴포지터"
+
+#: usr/bin/voidbr-xfce-tweaks:1607
+msgid "sem compositor"
+msgstr "컴포지터 없음"
+
+#: usr/bin/voidbr-xfce-tweaks:1608
+#, python-format
+msgid "última decisão do voidbr-picom: %s"
+msgstr "voidbr-picom의 마지막 결정: %s"
+
+#: usr/bin/voidbr-xfce-tweaks:1613
+msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
+msgstr "↩️ VoidBR 기본값을 불러왔습니다. ✅ 적용을 누르세요."
+
+#: usr/bin/voidbr-xfce-tweaks:1628
+msgid "⏳ Aplicando…"
+msgstr "⏳ 적용 중…"
+
+#: usr/bin/voidbr-xfce-tweaks:1646
+#, python-format
+msgid "visual Mac: %s"
+msgstr "Mac 스타일: %s"
+
+#: usr/bin/voidbr-xfce-tweaks:1665
+#, python-format
+msgid "escala: %s"
+msgstr "배율: %s"
+
+#: usr/bin/voidbr-xfce-tweaks:1723
+msgid "✅ Aplicado."
+msgstr "✅ 적용됨."
+
+#: usr/bin/voidbr-xfce-tweaks:1725
+msgid "🔐 Tela de login: esperando a senha de administrador…"
+msgstr "🔐 로그인 화면: 관리자 암호를 기다리는 중…"
+
+#: usr/bin/voidbr-xfce-tweaks:1776
+msgid "Padrão do sistema"
+msgstr "시스템 기본값"
+
+#: usr/bin/voidbr-xfce-tweaks:1785
+msgid "🔤 Aparência"
+msgstr "🔤 모양"
+
+#: usr/bin/voidbr-xfce-tweaks:1788
+msgid "Fonte do VoidBR XFCE Tweaks (o tamanho continua nos botões A− / A+). Escolha olhando o exemplo e clique em Salvar."
+msgstr "VoidBR XFCE Tweaks 글꼴 (크기는 A− / A+ 버튼으로). 예시를 보고 고른 뒤 저장을 누르세요."
+
+#: usr/bin/voidbr-xfce-tweaks:1805
+msgid ""
+"Efeitos, transparências, mosaico e Visual Mac.\n"
+"0123456789  áéíóú çãõ  ABC abc"
+msgstr ""
+"효과, 투명도, 타일, Mac 스타일.\n"
+"0123456789  áéíóú çãõ  ABC abc"
+
+#: usr/bin/voidbr-xfce-tweaks:1825
+#, python-format
+msgid "Em uso agora: <b>%s</b>"
+msgstr "현재 사용 중: <b>%s</b>"
+
+#: usr/bin/voidbr-xfce-tweaks:1826
+msgid "padrão do sistema"
+msgstr "시스템 기본값"
+
+#: usr/bin/voidbr-xfce-tweaks:1835
+#, python-format
+msgid "❌ Não foi possível salvar: %s"
+msgstr "❌ 저장할 수 없습니다: %s"
+
+#: usr/bin/voidbr-xfce-tweaks:1842
+msgid "❌ Cancelar"
+msgstr "❌ 취소"
+
+#: usr/bin/voidbr-xfce-tweaks:1845
+msgid "💾 Salvar"
+msgstr "💾 저장"
+
+#: usr/bin/voidbr-xfce-tweaks:1860
+msgid ""
+"Ajustes visuais do VoidBR XFCE:\n"
+"picom, transparências, cortile, tema da moldura\n"
+"Visual Mac (X11 e Wayland), escala, idioma e região."
+msgstr ""
+"VoidBR XFCE 화면 설정:\n"
+"picom, 투명도, cortile, 창 테두리 테마\n"
+"Mac 스타일 (X11, Wayland), 배율, 언어 및 지역."
+
+#: usr/bin/voidbr-xfce-tweaks:1899
+msgid "fonte voltou ao padrão do sistema"
+msgstr "글꼴을 시스템 기본값으로 되돌렸습니다"

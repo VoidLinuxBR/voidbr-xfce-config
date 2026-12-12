@@ -1,0 +1,35 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-tiling package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-tiling\n"
+"POT-Creation-Date: 2026-12-12 06:45-0400\n"
+"PO-Revision-Date: 2026-12-12 06:45-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: zh_TW <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/bin/voidbr-tiling:56
+msgid "o mosaico (cortile) só funciona no X11; nada feito nesta sessão Wayland"
+msgstr "並排（cortile）僅在 X11 下可用；在此 Wayland 工作階段中未做任何操作"
+
+#: usr/bin/voidbr-tiling:62 usr/bin/voidbr-tiling:87
+msgid "ligado"
+msgstr "已開啟"
+
+#: usr/bin/voidbr-tiling:69 usr/bin/voidbr-tiling:87
+msgid "desligado"
+msgstr "已關閉"
+
+#: usr/bin/voidbr-tiling:80
+msgid "layouts das áreas de trabalho reiniciados"
+msgstr "已重設工作區版面"
+
+#: usr/bin/voidbr-tiling:90
+msgid "uso: %s {on|off|toggle|status|reset|start}"
+msgstr "用法：%s {on|off|toggle|status|reset|start}"

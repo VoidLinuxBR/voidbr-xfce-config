@@ -1,11 +1,38 @@
 [Desktop Entry]
 Version=1.0
-Name=Keyboard
-Name[pt_BR]=Teclado
-Comment=Edit keyboard settings and application shortcuts
-Comment[pt_BR]=Edite configurações de teclado e atalhos de aplicativos
-Keywords=numlock;keyboard;layout;shortcuts;
-Keywords[pt_BR]=numlock;teclado;layout;atalhos;abnt2;
+Name=Teclado
+Name[en]=Keyboard
+Name[es]=Teclado
+Name[fr]=Clavier
+Name[it]=Tastiera
+Name[de]=Tastatur
+Name[ru]=Клавиатура
+Name[ja]=キーボード
+Name[ko]=키보드
+Name[zh_CN]=键盘
+Name[zh_TW]=鍵盤
+Comment=Edite configurações de teclado e atalhos de aplicativos
+Comment[en]=Edit keyboard settings and application shortcuts
+Comment[es]=Edite la configuración del teclado y los atajos de aplicaciones
+Comment[fr]=Modifier les réglages du clavier et les raccourcis des applications
+Comment[it]=Modifica le impostazioni della tastiera e le scorciatoie delle applicazioni
+Comment[de]=Tastatureinstellungen und Anwendungskürzel bearbeiten
+Comment[ru]=Настройка клавиатуры и сочетаний клавиш приложений
+Comment[ja]=キーボードの設定とアプリケーションのショートカットを編集
+Comment[ko]=키보드 설정과 애플리케이션 단축키 편집
+Comment[zh_CN]=编辑键盘设置和应用程序快捷键
+Comment[zh_TW]=編輯鍵盤設定和應用程式快速鍵
+Keywords=numlock;teclado;layout;atalhos;abnt2;
+Keywords[en]=numlock;keyboard;layout;shortcuts;
+Keywords[es]=numlock;teclado;distribución;atajos;
+Keywords[fr]=numlock;clavier;disposition;raccourcis;
+Keywords[it]=numlock;tastiera;layout;scorciatoie;
+Keywords[de]=numlock;Tastatur;Belegung;Tastenkürzel;
+Keywords[ru]=numlock;клавиатура;раскладка;сочетания клавиш;
+Keywords[ja]=numlock;キーボード;配列;ショートカット;
+Keywords[ko]=numlock;키보드;배열;단축키;
+Keywords[zh_CN]=numlock;键盘;布局;快捷键;
+Keywords[zh_TW]=numlock;鍵盤;配置;快速鍵;
 # VoidBR: substitui o item do xfce4-settings. O voidbr-teclado abre o app do
 # XFCE no X11 e a aba Teclado do voidbr-xfce-tweaks no Wayland (labwc).
 # Sem X-XfcePluggable: no Wayland não dá para embutir no Gerenciador.

@@ -2,6 +2,16 @@
 Type=Application
 Name=VoidBR Picom
 Comment=Compositor: xfwm4 em VM, picom (blur, sombras, cantos) em máquina real
+Comment[en]=Compositor: xfwm4 in a VM, picom (blur, shadows, corners) on a real machine
+Comment[es]=Compositor: xfwm4 en VM, picom (blur, sombras, esquinas) en máquina real
+Comment[fr]=Compositeur : xfwm4 en VM, picom (flou, ombres, coins) sur machine réelle
+Comment[it]=Compositore: xfwm4 in VM, picom (sfocatura, ombre, angoli) su macchina reale
+Comment[de]=Compositor: xfwm4 in einer VM, picom (Unschärfe, Schatten, Ecken) auf echter Hardware
+Comment[ru]=Композитор: xfwm4 в ВМ, picom (размытие, тени, углы) на реальной машине
+Comment[ja]=コンポジター: VM では xfwm4、実機では picom（ぼかし・影・角）
+Comment[ko]=컴포지터: VM에서는 xfwm4, 실제 컴퓨터에서는 picom (흐림, 그림자, 모서리)
+Comment[zh_CN]=合成器：虚拟机中用 xfwm4，真机上用 picom（模糊、阴影、圆角）
+Comment[zh_TW]=合成器：虛擬機中用 xfwm4，實體機上用 picom（模糊、陰影、圓角）
 Exec=voidbr-picom
 OnlyShowIn=XFCE;
 StartupNotify=false

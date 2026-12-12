@@ -2,6 +2,16 @@
 Type=Application
 Name=XFCE PolKit
 Comment=Desativado: iniciado pelo voidbr-polkit somente se não houver outro agente
+Comment[en]=Disabled: started by voidbr-polkit only if there is no other agent
+Comment[es]=Desactivado: lo inicia voidbr-polkit solo si no hay otro agente
+Comment[fr]=Désactivé : lancé par voidbr-polkit seulement s'il n'y a pas d'autre agent
+Comment[it]=Disattivato: avviato da voidbr-polkit solo se non c'è un altro agente
+Comment[de]=Deaktiviert: wird von voidbr-polkit nur gestartet, wenn kein anderer Agent läuft
+Comment[ru]=Отключено: запускается voidbr-polkit, только если нет другого агента
+Comment[ja]=無効: ほかのエージェントがない場合のみ voidbr-polkit が起動します
+Comment[ko]=사용 안 함: 다른 에이전트가 없을 때만 voidbr-polkit이 시작합니다
+Comment[zh_CN]=已停用：仅在没有其他代理时由 voidbr-polkit 启动
+Comment[zh_TW]=已停用：僅在沒有其他代理程式時由 voidbr-polkit 啟動
 Exec=/usr/libexec/xfce-polkit
 OnlyShowIn=XFCE;
 Hidden=true

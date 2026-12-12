@@ -14,6 +14,12 @@
 #
 # Baseado no tiling-on/tiling-off do DESERT OS Linux.
 
+# Tradução (gettext): textos em pt_BR, traduzidos por
+# /usr/share/locale/<idioma>/LC_MESSAGES/voidbr-tiling.mo
+export TEXTDOMAINDIR=/usr/share/locale
+export TEXTDOMAIN=voidbr-tiling
+type -P gettext >/dev/null 2>&1 || gettext() { printf '%s' "$1"; }
+
 desktop="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/cortile.desktop"
 
 wayland() {
@@ -47,20 +53,20 @@ disable_autostart() {
 
 tiling_on() {
 	if wayland; then
-		echo "tiling: o mosaico (cortile) só funciona no X11; nada feito nesta sessão Wayland" >&2
+		echo "tiling: $(gettext 'o mosaico (cortile) só funciona no X11; nada feito nesta sessão Wayland')" >&2
 		exit 1
 	fi
 	enable_autostart
 	thunar_geometria false
 	pgrep -x cortile >/dev/null || (cortile >/dev/null 2>&1 &)
-	echo "tiling: ligado"
+	echo "tiling: $(gettext 'ligado')"
 }
 
 tiling_off() {
 	disable_autostart
 	pkill -x cortile
 	thunar_geometria true
-	echo "tiling: desligado"
+	echo "tiling: $(gettext 'desligado')"
 }
 
 tiling_reset() {
@@ -71,16 +77,16 @@ tiling_reset() {
 	# cache do cortile: <versão>/workplaces/<telas>/{workspaces,clients}/*.json
 	rm -rf "$cache"/*/workplaces
 	$rodando && (cortile >/dev/null 2>&1 &)
-	echo "tiling: layouts das áreas de trabalho reiniciados"
+	echo "tiling: $(gettext 'layouts das áreas de trabalho reiniciados')"
 }
 
 case "${1:-toggle}" in
 	on)     tiling_on ;;
 	off)    tiling_off ;;
 	toggle) if pgrep -x cortile >/dev/null; then tiling_off; else tiling_on; fi ;;
-	status) pgrep -x cortile >/dev/null && echo "tiling: ligado" || echo "tiling: desligado" ;;
+	status) pgrep -x cortile >/dev/null && echo "tiling: $(gettext 'ligado')" || echo "tiling: $(gettext 'desligado')" ;;
 	reset)  tiling_reset ;;
 	start)  wayland || pgrep -x cortile >/dev/null || exec cortile ;;
-	*)      echo "uso: ${0##*/} {on|off|toggle|status|reset|start}" >&2; exit 1 ;;
+	*)      printf "$(gettext 'uso: %s {on|off|toggle|status|reset|start}')\n" "${0##*/}" >&2; exit 1 ;;
 esac
 exit 0

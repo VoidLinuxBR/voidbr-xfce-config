@@ -1,0 +1,427 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-xfce-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-xfce-tweaks\n"
+"POT-Creation-Date: 2026-12-12 06:45-0400\n"
+"PO-Revision-Date: 2026-12-12 06:45-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: zh_CN <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/bin/voidbr-xfce-tweaks:153
+msgid "☀️ Claro"
+msgstr "☀️ 浅色"
+
+#: usr/bin/voidbr-xfce-tweaks:154
+msgid "🌙 Escuro"
+msgstr "🌙 深色"
+
+#: usr/bin/voidbr-xfce-tweaks:158
+msgid "🔵 Padrão (azul do Mac)"
+msgstr "🔵 默认（Mac 蓝）"
+
+#: usr/bin/voidbr-xfce-tweaks:159
+msgid "🩵 Azul"
+msgstr "🩵 蓝色"
+
+#: usr/bin/voidbr-xfce-tweaks:160
+msgid "🟣 Roxo"
+msgstr "🟣 紫色"
+
+#: usr/bin/voidbr-xfce-tweaks:161
+msgid "🩷 Rosa"
+msgstr "🩷 粉色"
+
+#: usr/bin/voidbr-xfce-tweaks:162
+msgid "🔴 Vermelho"
+msgstr "🔴 红色"
+
+#: usr/bin/voidbr-xfce-tweaks:163
+msgid "🟠 Laranja"
+msgstr "🟠 橙色"
+
+#: usr/bin/voidbr-xfce-tweaks:164
+msgid "🟡 Amarelo"
+msgstr "🟡 黄色"
+
+#: usr/bin/voidbr-xfce-tweaks:165
+msgid "🟢 Verde"
+msgstr "🟢 绿色"
+
+#: usr/bin/voidbr-xfce-tweaks:166
+msgid "⚪ Cinza"
+msgstr "⚪ 灰色"
+
+#: usr/bin/voidbr-xfce-tweaks:183
+msgid "🤖 Automático (picom se houver aceleração 3D)"
+msgstr "🤖 自动（有 3D 加速时使用 picom）"
+
+#: usr/bin/voidbr-xfce-tweaks:184
+msgid "✨ Picom sempre (blur, cantos, sombras)"
+msgstr "✨ 始终使用 picom（模糊、圆角、阴影）"
+
+#: usr/bin/voidbr-xfce-tweaks:185
+msgid "🪟 Compositor do xfwm4 (leve, sem blur)"
+msgstr "🪟 xfwm4 合成器（轻量，无模糊）"
+
+#: usr/bin/voidbr-xfce-tweaks:186
+msgid "⛔ Nenhum compositor"
+msgstr "⛔ 不使用合成器"
+
+#: usr/bin/voidbr-xfce-tweaks:190
+msgid "Mestre à esquerda (novas à direita, como no Hyprland)"
+msgstr "主窗口在左（新窗口在右，类似 Hyprland）"
+
+#: usr/bin/voidbr-xfce-tweaks:191
+msgid "Mestre à direita"
+msgstr "主窗口在右"
+
+#: usr/bin/voidbr-xfce-tweaks:192
+msgid "Mestre em cima"
+msgstr "主窗口在上"
+
+#: usr/bin/voidbr-xfce-tweaks:193
+msgid "Mestre embaixo"
+msgstr "主窗口在下"
+
+#: usr/bin/voidbr-xfce-tweaks:194
+msgid "Maximizado"
+msgstr "最大化"
+
+#: usr/bin/voidbr-xfce-tweaks:1063
+#, python-format
+msgid "layout Mac não encontrado em %s"
+msgstr "在 %s 中未找到 Mac 布局"
+
+#: usr/bin/voidbr-xfce-tweaks:1122
+#, python-format
+msgid "tema %s não instalado (pacote voidbr-mac-themes)"
+msgstr "未安装主题 %s（voidbr-mac-themes 软件包）"
+
+#: usr/bin/voidbr-xfce-tweaks:1231
+msgid "Diminuir a fonte (Ctrl -)"
+msgstr "缩小字体（Ctrl -）"
+
+#: usr/bin/voidbr-xfce-tweaks:1232
+msgid "Tamanho normal (Ctrl 0)"
+msgstr "正常大小（Ctrl 0）"
+
+#: usr/bin/voidbr-xfce-tweaks:1233
+msgid "Aumentar a fonte (Ctrl +)"
+msgstr "放大字体（Ctrl +）"
+
+#: usr/bin/voidbr-xfce-tweaks:1241
+msgid "🔤 Aparência (fonte)…"
+msgstr "🔤 外观（字体）…"
+
+#: usr/bin/voidbr-xfce-tweaks:1242
+msgid "ℹ️ Sobre / Créditos"
+msgstr "ℹ️ 关于 / 致谢"
+
+#: usr/bin/voidbr-xfce-tweaks:1275
+msgid "Efeitos, transparências, mosaico, moldura, escala, Visual Mac, idioma e região"
+msgstr "效果、透明度、平铺、边框、缩放、Mac 外观、语言和区域"
+
+#: usr/bin/voidbr-xfce-tweaks:1282
+msgid "✨ Efeitos"
+msgstr "✨ 效果"
+
+#: usr/bin/voidbr-xfce-tweaks:1283
+msgid "💧 Transparência"
+msgstr "💧 透明度"
+
+#: usr/bin/voidbr-xfce-tweaks:1284
+msgid "🧩 Mosaico"
+msgstr "🧩 平铺"
+
+#: usr/bin/voidbr-xfce-tweaks:1285
+msgid "🪟 Moldura"
+msgstr "🪟 边框"
+
+#: usr/bin/voidbr-xfce-tweaks:1286
+msgid "🖥️ Tela"
+msgstr "🖥️ 屏幕"
+
+#: usr/bin/voidbr-xfce-tweaks:1287
+msgid "🍎 Visual Mac"
+msgstr "🍎 Mac 外观"
+
+#: usr/bin/voidbr-xfce-tweaks:1296 usr/bin/voidbr-xfce-tweaks:1301
+msgid "🌐 Idioma e região"
+msgstr "🌐 语言和地区"
+
+#: usr/bin/voidbr-xfce-tweaks:1301 usr/bin/voidbr-xfce-tweaks:1319
+#, python-format
+msgid "aba %s desligada: %s"
+msgstr "标签页 %s 已关闭：%s"
+
+#: usr/bin/voidbr-xfce-tweaks:1313 usr/bin/voidbr-xfce-tweaks:1319
+msgid "🔐 Tela de login"
+msgstr "🔐 登录界面"
+
+#: usr/bin/voidbr-xfce-tweaks:1333
+msgid "↩️ Padrão VoidBR"
+msgstr "↩️ VoidBR 默认"
+
+#: usr/bin/voidbr-xfce-tweaks:1336
+msgid "✅ Aplicar"
+msgstr "✅ 应用"
+
+#: usr/bin/voidbr-xfce-tweaks:1401
+msgid "Compositor"
+msgstr "合成器"
+
+#: usr/bin/voidbr-xfce-tweaks:1402
+msgid "Automático: usa o picom quando há aceleração 3D (máquina real ou VM com virgl) e o xfwm4 quando não há."
+msgstr "自动：有 3D 加速时（真机或带 virgl 的虚拟机）使用 picom，没有时使用 xfwm4。"
+
+#: usr/bin/voidbr-xfce-tweaks:1404
+msgid "Desfoque (blur)"
+msgstr "模糊（blur）"
+
+#: usr/bin/voidbr-xfce-tweaks:1405
+msgid "0 desliga o desfoque."
+msgstr "0 关闭模糊。"
+
+#: usr/bin/voidbr-xfce-tweaks:1406
+msgid "Cantos arredondados"
+msgstr "圆角"
+
+#: usr/bin/voidbr-xfce-tweaks:1407
+msgid "Sombras"
+msgstr "阴影"
+
+#: usr/bin/voidbr-xfce-tweaks:1408
+msgid "Animação ao abrir/fechar"
+msgstr "打开/关闭动画"
+
+#: usr/bin/voidbr-xfce-tweaks:1413
+msgid "Janela em foco"
+msgstr "焦点窗口"
+
+#: usr/bin/voidbr-xfce-tweaks:1414
+msgid "100 % = opaca. Navegadores, vídeo, GIMP/Inkscape, terminal e tela cheia ficam sempre opacos."
+msgstr "100 % = 不透明。浏览器、视频、GIMP/Inkscape、终端和全屏窗口始终不透明。"
+
+#: usr/bin/voidbr-xfce-tweaks:1416
+msgid "Janelas de fundo"
+msgstr "后台窗口"
+
+#: usr/bin/voidbr-xfce-tweaks:1417
+msgid "Painel"
+msgstr "面板"
+
+#: usr/bin/voidbr-xfce-tweaks:1418
+msgid "Menus e dicas"
+msgstr "菜单和提示"
+
+#: usr/bin/voidbr-xfce-tweaks:1419
+msgid "Vale para menus abertos depois de aplicar."
+msgstr "对应用后打开的菜单生效。"
+
+#: usr/bin/voidbr-xfce-tweaks:1420
+msgid "Menu Whisker"
+msgstr "Whisker 菜单"
+
+#: usr/bin/voidbr-xfce-tweaks:1421
+msgid "Terminal"
+msgstr "终端"
+
+#: usr/bin/voidbr-xfce-tweaks:1422
+msgid "O texto do terminal continua nítido."
+msgstr "终端文字保持清晰。"
+
+#: usr/bin/voidbr-xfce-tweaks:1427
+msgid "Mosaico (cortile)"
+msgstr "平铺（cortile）"
+
+#: usr/bin/voidbr-xfce-tweaks:1428
+msgid "Vem desligado de fábrica. Ao ligar aqui, vale agora e nos próximos logins. Pelo terminal: voidbr-tiling on (liga), voidbr-tiling off (desliga) e voidbr-tiling status (mostra o estado)."
+msgstr "默认关闭。在这里开启后立即生效，之后登录也生效。终端命令：voidbr-tiling on（开启）、voidbr-tiling off（关闭）和 voidbr-tiling status（显示状态）。"
+
+#: usr/bin/voidbr-xfce-tweaks:1432
+msgid "Layout inicial"
+msgstr "初始布局"
+
+#: usr/bin/voidbr-xfce-tweaks:1433
+msgid "Ao trocar, todas as áreas de trabalho passam a usar o novo layout. Maximizar uma janela (ou Ctrl+Shift+Espaço) empilha a área toda; Ctrl+Shift+← volta ao lado a lado."
+msgstr "更改后，所有工作区都使用新布局。最大化窗口（或 Ctrl+Shift+空格）会堆叠整个工作区；Ctrl+Shift+← 恢复并排。"
+
+#: usr/bin/voidbr-xfce-tweaks:1436
+msgid "Espaço entre janelas"
+msgstr "窗口间距"
+
+#: usr/bin/voidbr-xfce-tweaks:1440
+msgid ""
+"<b>Atalhos do cortile</b> (só com o mosaico ligado)\n"
+"Ctrl+Shift+T  liga/desliga   •   Ctrl+Shift+setas  muda o layout\n"
+"Ctrl+Shift+PgUp/PgDn  alterna layouts   •   Ctrl+Shift+BackSpace  reinicia proporções"
+msgstr ""
+"<b>cortile 快捷键</b>（仅在平铺开启时）\n"
+"Ctrl+Shift+T  开/关   •   Ctrl+Shift+方向键  更改布局\n"
+"Ctrl+Shift+PgUp/PgDn  切换布局   •   Ctrl+Shift+BackSpace  重置比例"
+
+#: usr/bin/voidbr-xfce-tweaks:1450
+msgid "Tema do xfwm4"
+msgstr "xfwm4 主题"
+
+#: usr/bin/voidbr-xfce-tweaks:1450
+msgid "(nenhum tema encontrado)"
+msgstr "（未找到主题）"
+
+#: usr/bin/voidbr-xfce-tweaks:1451
+msgid "Moldura e barra de título das janelas. Muda na hora, sem reiniciar a sessão. Com o Visual Mac ligado, a moldura é a dele."
+msgstr "窗口边框和标题栏。立即更改，无需重启会话。开启 Mac 外观时使用它的边框。"
+
+#: usr/bin/voidbr-xfce-tweaks:1458
+msgid "Escala da interface"
+msgstr "界面缩放"
+
+#: usr/bin/voidbr-xfce-tweaks:1459
+msgid "Aumenta tudo na tela: janelas, painel, textos e ícones (útil em telas de alta resolução). Vale para todas as telas. No X11, fora de 100 % e 200 % a imagem pode ficar um pouco borrada."
+msgstr "放大屏幕上的一切：窗口、面板、文字和图标（适用于高分辨率屏幕）。对所有屏幕生效。在 X11 下，100 % 和 200 % 以外的值可能略显模糊。"
+
+#: usr/bin/voidbr-xfce-tweaks:1467
+msgid "Visual Mac"
+msgstr "Mac 外观"
+
+#: usr/bin/voidbr-xfce-tweaks:1468
+msgid "Tema estilo macOS (claro ou escuro), botões semáforo à esquerda e cantos arredondados, no X11 e no Wayland. Desligar volta ao visual de antes."
+msgstr "macOS 风格主题（浅色或深色），左侧红绿灯按钮和圆角，适用于 X11 和 Wayland。关闭后恢复之前的外观。"
+
+#: usr/bin/voidbr-xfce-tweaks:1471 usr/bin/voidbr-xfce-tweaks:1779
+msgid "Aparência"
+msgstr "外观"
+
+#: usr/bin/voidbr-xfce-tweaks:1472
+msgid "Cor de destaque"
+msgstr "强调色"
+
+#: usr/bin/voidbr-xfce-tweaks:1473
+msgid "Seleções, botões principais e chaves ligadas."
+msgstr "选区、主要按钮和开启的开关。"
+
+#: usr/bin/voidbr-xfce-tweaks:1474
+msgid "Barra no topo + dock"
+msgstr "顶部栏 + 程序坞"
+
+#: usr/bin/voidbr-xfce-tweaks:1475
+msgid "Troca os painéis pelo layout do Mac: barra fina no topo e dock centralizada embaixo, com Downloads e Lixeira. Seus painéis ficam guardados e voltam ao desligar."
+msgstr "用 Mac 布局替换面板：顶部细栏和底部居中的程序坞，带下载和回收站。你的面板会被保存，关闭时恢复。"
+
+#: usr/bin/voidbr-xfce-tweaks:1483
+msgid "⚠️ <b>Temas não instalados.</b> Instale o pacote <b>voidbr-mac-themes</b> para usar o Visual Mac."
+msgstr "⚠️ <b>未安装主题。</b>要使用 Mac 外观，请安装 <b>voidbr-mac-themes</b> 软件包。"
+
+#: usr/bin/voidbr-xfce-tweaks:1597
+msgid "🌊 Sessão Wayland (labwc): cantos, sombras e moldura vão para o labwc; desfoque, transparência de janelas e mosaico são só do X11."
+msgstr "🌊 Wayland 会话（labwc）：圆角、阴影和边框由 labwc 处理；模糊、窗口透明度和平铺仅限 X11。"
+
+#: usr/bin/voidbr-xfce-tweaks:1602
+msgid "✨ picom rodando"
+msgstr "✨ picom 正在运行"
+
+#: usr/bin/voidbr-xfce-tweaks:1602
+msgid "🪟 picom parado"
+msgstr "🪟 picom 已停止"
+
+#: usr/bin/voidbr-xfce-tweaks:1606
+msgid "compositor do xfwm4"
+msgstr "xfwm4 合成器"
+
+#: usr/bin/voidbr-xfce-tweaks:1607
+msgid "sem compositor"
+msgstr "无合成器"
+
+#: usr/bin/voidbr-xfce-tweaks:1608
+#, python-format
+msgid "última decisão do voidbr-picom: %s"
+msgstr "voidbr-picom 的最近决定：%s"
+
+#: usr/bin/voidbr-xfce-tweaks:1613
+msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
+msgstr "↩️ 已载入 VoidBR 默认值。请点击 ✅ 应用。"
+
+#: usr/bin/voidbr-xfce-tweaks:1628
+msgid "⏳ Aplicando…"
+msgstr "⏳ 正在应用…"
+
+#: usr/bin/voidbr-xfce-tweaks:1646
+#, python-format
+msgid "visual Mac: %s"
+msgstr "Mac 外观：%s"
+
+#: usr/bin/voidbr-xfce-tweaks:1665
+#, python-format
+msgid "escala: %s"
+msgstr "缩放：%s"
+
+#: usr/bin/voidbr-xfce-tweaks:1723
+msgid "✅ Aplicado."
+msgstr "✅ 已应用。"
+
+#: usr/bin/voidbr-xfce-tweaks:1725
+msgid "🔐 Tela de login: esperando a senha de administrador…"
+msgstr "🔐 登录界面：正在等待管理员密码…"
+
+#: usr/bin/voidbr-xfce-tweaks:1776
+msgid "Padrão do sistema"
+msgstr "系统默认"
+
+#: usr/bin/voidbr-xfce-tweaks:1785
+msgid "🔤 Aparência"
+msgstr "🔤 外观"
+
+#: usr/bin/voidbr-xfce-tweaks:1788
+msgid "Fonte do VoidBR XFCE Tweaks (o tamanho continua nos botões A− / A+). Escolha olhando o exemplo e clique em Salvar."
+msgstr "VoidBR XFCE Tweaks 的字体（大小仍用 A− / A+ 按钮）。看着示例选择后点击保存。"
+
+#: usr/bin/voidbr-xfce-tweaks:1805
+msgid ""
+"Efeitos, transparências, mosaico e Visual Mac.\n"
+"0123456789  áéíóú çãõ  ABC abc"
+msgstr ""
+"效果、透明度、平铺和 Mac 外观。\n"
+"0123456789  áéíóú çãõ  ABC abc"
+
+#: usr/bin/voidbr-xfce-tweaks:1825
+#, python-format
+msgid "Em uso agora: <b>%s</b>"
+msgstr "当前使用：<b>%s</b>"
+
+#: usr/bin/voidbr-xfce-tweaks:1826
+msgid "padrão do sistema"
+msgstr "系统默认"
+
+#: usr/bin/voidbr-xfce-tweaks:1835
+#, python-format
+msgid "❌ Não foi possível salvar: %s"
+msgstr "❌ 无法保存：%s"
+
+#: usr/bin/voidbr-xfce-tweaks:1842
+msgid "❌ Cancelar"
+msgstr "❌ 取消"
+
+#: usr/bin/voidbr-xfce-tweaks:1845
+msgid "💾 Salvar"
+msgstr "💾 保存"
+
+#: usr/bin/voidbr-xfce-tweaks:1860
+msgid ""
+"Ajustes visuais do VoidBR XFCE:\n"
+"picom, transparências, cortile, tema da moldura\n"
+"Visual Mac (X11 e Wayland), escala, idioma e região."
+msgstr ""
+"VoidBR XFCE 外观设置：\n"
+"picom、透明度、cortile、窗口边框主题\n"
+"Mac 外观（X11 和 Wayland）、缩放、语言和区域。"
+
+#: usr/bin/voidbr-xfce-tweaks:1899
+msgid "fonte voltou ao padrão do sistema"
+msgstr "字体已恢复为系统默认"

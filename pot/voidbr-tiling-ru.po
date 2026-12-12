@@ -1,0 +1,35 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-tiling package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-tiling\n"
+"POT-Creation-Date: 2026-12-12 06:45-0400\n"
+"PO-Revision-Date: 2026-12-12 06:45-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: ru <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: usr/bin/voidbr-tiling:56
+msgid "o mosaico (cortile) só funciona no X11; nada feito nesta sessão Wayland"
+msgstr "мозаика (cortile) работает только в X11; в этом сеансе Wayland ничего не сделано"
+
+#: usr/bin/voidbr-tiling:62 usr/bin/voidbr-tiling:87
+msgid "ligado"
+msgstr "включено"
+
+#: usr/bin/voidbr-tiling:69 usr/bin/voidbr-tiling:87
+msgid "desligado"
+msgstr "выключено"
+
+#: usr/bin/voidbr-tiling:80
+msgid "layouts das áreas de trabalho reiniciados"
+msgstr "раскладки рабочих столов сброшены"
+
+#: usr/bin/voidbr-tiling:90
+msgid "uso: %s {on|off|toggle|status|reset|start}"
+msgstr "использование: %s {on|off|toggle|status|reset|start}"

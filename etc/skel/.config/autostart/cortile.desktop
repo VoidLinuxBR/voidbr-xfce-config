@@ -2,6 +2,16 @@
 Type=Application
 Name=VoidBR Tiling
 Comment=Gerenciador de janelas em mosaico (desligado de fábrica; ligue com: voidbr-tiling on)
+Comment[en]=Tiling window manager (off by default; turn on with: voidbr-tiling on)
+Comment[es]=Gestor de ventanas en mosaico (desactivado de fábrica; actívelo con: voidbr-tiling on)
+Comment[fr]=Gestionnaire de fenêtres en mosaïque (désactivé par défaut ; activez-le avec : voidbr-tiling on)
+Comment[it]=Gestore di finestre affiancate (disattivato di fabbrica; attivalo con: voidbr-tiling on)
+Comment[de]=Kachelnder Fenstermanager (ab Werk aus; einschalten mit: voidbr-tiling on)
+Comment[ru]=Мозаичный оконный менеджер (по умолчанию выключен; включить: voidbr-tiling on)
+Comment[ja]=タイル型ウィンドウマネージャー（初期状態はオフ。オンにするには: voidbr-tiling on）
+Comment[ko]=타일 창 관리자 (기본값은 꺼짐; 켜려면: voidbr-tiling on)
+Comment[zh_CN]=平铺窗口管理器（默认关闭；开启：voidbr-tiling on）
+Comment[zh_TW]=並排視窗管理員（預設關閉；開啟：voidbr-tiling on）
 Exec=voidbr-tiling start
 OnlyShowIn=XFCE;
 StartupNotify=false

@@ -2,6 +2,16 @@
 Type=Application
 Name=VoidBR PolKit
 Comment=Inicia o agente de autenticação do polkit, se nenhum outro estiver rodando
+Comment[en]=Starts the polkit authentication agent if no other one is running
+Comment[es]=Inicia el agente de autenticación de polkit si no hay otro en ejecución
+Comment[fr]=Lance l'agent d'authentification polkit si aucun autre n'est en cours d'exécution
+Comment[it]=Avvia l'agente di autenticazione di polkit se non ce n'è un altro in esecuzione
+Comment[de]=Startet den polkit-Authentifizierungsagenten, falls kein anderer läuft
+Comment[ru]=Запускает агент аутентификации polkit, если другой не запущен
+Comment[ja]=ほかに動いていなければ polkit の認証エージェントを起動します
+Comment[ko]=다른 에이전트가 실행 중이 아니면 polkit 인증 에이전트를 시작합니다
+Comment[zh_CN]=如果没有其他代理在运行，则启动 polkit 身份验证代理
+Comment[zh_TW]=如果沒有其他代理程式在執行，則啟動 polkit 驗證代理程式
 Exec=voidbr-polkit
 Icon=gtk-dialog-authentication
 OnlyShowIn=XFCE;
