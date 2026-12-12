@@ -3,7 +3,7 @@
 #
 #   voidbr-xfce-tweaks
 #   Created: sáb 24 out 2026 12:40:00 -04
-#   Altered: sáb 12 dez 2026 06:54:07 -04
+#   Altered: sáb 12 dez 2026 07:06:39 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, ChiliLinux Development Team <https://chililinux.com> <https://github.com/chililinux>
@@ -54,7 +54,9 @@
 #   - v1.8 (2026-12-12): Internacionalização (gettext, domínio voidbr-xfce-tweaks):
 #     todos os textos em pt_BR traduzidos nos idiomas do VoidBR (dicionários do
 #     voidbr-utils/i18n). As decisões do voidbr-picom mostradas na barra de status
-#     são traduzidas no app (o log continua em pt_BR).
+#     são traduzidas no app (o log continua em pt_BR). A janela "Aparência (fonte)"
+#     não abria: parâmetros chamados "_" escondiam a função de tradução. Título
+#     da janela "VoidBR XFCE Tweaks", como nos outros voidbr-*-tweaks.
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -1205,7 +1207,7 @@ def mac_desligar(estado):
 
 class JanelaTweaks(Gtk.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title="voidbr-xfce-tweaks")
+        super().__init__(application=app, title="VoidBR XFCE Tweaks")
         self.set_default_size(620, 560)
 
         provider = Gtk.CssProvider()
@@ -1770,7 +1772,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         except OSError:
             pass
 
-    def ao_clicar_aparencia(self, *_):
+    def ao_clicar_aparencia(self, *_args):
         """Escolhe a família da fonte do app (o tamanho fica no A− / A+).
 
         A escolha só aparece na frase de exemplo; o app muda quando você salva."""
@@ -1818,7 +1820,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         info.add_css_class("dica")
         caixa.append(info)
 
-        def ao_mudar(*_):
+        def ao_mudar(*_args):
             i = lista.get_selected()
             fam = "" if i in (0, Gtk.INVALID_LIST_POSITION) else _familia_segura(opcoes[i])
             escolha[0] = fam
@@ -1832,7 +1834,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         lista.connect("notify::selected", ao_mudar)
         ao_mudar()
 
-        def salvar(*_):
+        def salvar(*_args):
             try:
                 gravar_prefs_app(font_family=escolha[0])
             except OSError as e:
