@@ -67,7 +67,7 @@ post_install() {
         *) continue ;;
         esac
         srv=$(loginctl show-session "$s" -p Service --value 2>/dev/null)
-        case "$srv" in gdm-*) srv=gdm ;; esac
+        case "$srv" in gdm-*) srv=gdm ;; sddm-*) srv=sddm ;; lightdm-*) srv=lightdm ;; esac
         if [ -n "$srv" ] && [ -x "/var/service/$srv/run" ]; then
           manter="$srv"
           log "Sessão gráfica aberta pelo login manager '$srv'"
