@@ -66,7 +66,7 @@ post_install() {
         x11 | wayland) ;;
         *) continue ;;
         esac
-        srv=$(loginctl show-session "$s" -p Service --value 2>/dev/null)
+        srv=$(loginctl show-session "$s" -p Service --value 2>/dev/null) || true
         case "$srv" in gdm-*) srv=gdm ;; sddm-*) srv=sddm ;; lightdm-*) srv=lightdm ;; esac
         if [ -n "$srv" ] && [ -x "/var/service/$srv/run" ]; then
           manter="$srv"
@@ -118,7 +118,7 @@ post_install() {
   # usuario (configuração própria) ou padrao (padrão do ambiente) = o pacote não
   # mexe na pasta dele. Sem marca, ou voidbr, segue abaixo.
   local modo_cfg
-  modo_cfg=$(head -n 1 "$(getent passwd "$user" | cut -d: -f6)/.config/voidbr/modo" 2>/dev/null)
+  modo_cfg=$(head -n 1 "$(getent passwd "$user" | cut -d: -f6)/.config/voidbr/modo" 2>/dev/null) || true
   case "$modo_cfg" in
   usuario | padrao)
     log "Modo '$modo_cfg': configuracoes de $user mantidas"
