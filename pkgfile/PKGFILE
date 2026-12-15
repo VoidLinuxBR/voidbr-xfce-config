@@ -52,6 +52,53 @@ post_install() {
     log "Finalizando instalação"
   fi
 
+  # Gerenciador de login (login manager): ativo = tem link em /var/service
+  # (instalado só em /etc/sv não conta). Mantém o da sessão gráfica aberta (para
+  # não derrubar quem está logado); se não houver sessão gráfica, mantém o primeiro
+  # ativo na ordem abaixo. Os demais ativos são desativados. Se nenhum estiver
+  # ativo, ativa o sddm. Na ISO e no instalador quem decide é o mkiso/void-install.
+  if [ -z "${MKISO_BUILD:-}" ] && [ -z "${VOIDBR_INSTALLER:-}" ]; then
+    local s srv dm manter=""
+    if command -v loginctl >/dev/null 2>&1; then
+      for s in $(loginctl list-sessions --no-legend 2>/dev/null | awk '{print $1}'); do
+        [ "$(loginctl show-session "$s" -p Class --value 2>/dev/null)" = user ] || continue
+        case "$(loginctl show-session "$s" -p Type --value 2>/dev/null)" in
+        x11 | wayland) ;;
+        *) continue ;;
+        esac
+        srv=$(loginctl show-session "$s" -p Service --value 2>/dev/null)
+        case "$srv" in gdm-*) srv=gdm ;; esac
+        if [ -n "$srv" ] && [ -x "/var/service/$srv/run" ]; then
+          manter="$srv"
+          log "Sessão gráfica aberta pelo login manager '$srv'"
+          break
+        fi
+      done
+    fi
+
+    if [ -z "$manter" ]; then
+      for dm in sddm lightdm gdm greetd lxdm; do
+        if [ -x "/var/service/$dm/run" ]; then
+          manter="$dm"
+          break
+        fi
+      done
+    fi
+
+    if [ -z "$manter" ]; then
+      log "Ativando o sddm"
+      /usr/local/bin/vservice add sddm --quiet || true
+    else
+      log "Login manager '$manter' ja ativo"
+      for dm in sddm lightdm gdm greetd lxdm; do
+        [ "$dm" = "$manter" ] && continue
+        [ -x "/var/service/$dm/run" ] || continue
+        log "Desativando o login manager '$dm' (fica o '$manter')"
+        /usr/local/bin/vservice rm "$dm" --quiet || true
+      done
+    fi
+  fi
+
   # Build da ISO e instalador: o skel vai para o usuário criado depois
   if [ -n "${MKISO_BUILD:-}" ] || [ -n "${VOIDBR_INSTALLER:-}" ]; then
     return 0
@@ -59,6 +106,9 @@ post_install() {
 
   # Cópia do skel (/etc/skel) para o usuário que está instalando/atualizando
   [ -n "${user:-}" ] || return 0
+  # rootfs da ISO, chroot do instalador etc.: o usuário de quem gerou o
+  # pacote não existe aqui (o skel vai para o usuário criado depois)
+  getent passwd "$user" >/dev/null 2>&1 || return 0
   if [ ! -x /usr/local/bin/voidbr-copy-skel-inc ]; then
     log "voidbr-copy-skel-inc nao encontrado: skel nao copiado"
     return 0
