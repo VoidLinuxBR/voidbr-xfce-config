@@ -114,11 +114,24 @@ post_install() {
     return 0
   fi
 
+  # Modo de configuração do usuário (voidbr-modo, escolhido no voidbr-*-tweaks):
+  # usuario (configuração própria) ou padrao (padrão do ambiente) = o pacote não
+  # mexe na pasta dele. Sem marca, ou voidbr, segue abaixo.
+  local modo_cfg
+  modo_cfg=$(head -n 1 "$(getent passwd "$user" | cut -d: -f6)/.config/voidbr/modo" 2>/dev/null)
+  case "$modo_cfg" in
+  usuario | padrao)
+    log "Modo '$modo_cfg': configuracoes de $user mantidas"
+    return 0
+    ;;
+  esac
+
   local resp="t" prompt
 
   # Instalação nova: copia tudo (o que for diferente vai para backup).
-  # Atualização: pergunta, se houver terminal. Sem terminal, ou sem
-  # resposta em 30s, não altera nada do que o usuário já tem.
+  # Atualização: pergunta, se houver terminal: [t]odas ou [m]anter. Só as
+  # novas não: misturar a configuração do usuário com a do VoidBR quebra o
+  # ambiente (ex.: Plasma). Sem terminal, ou sem resposta em 30s: manter.
   if [ "${update:-}" = "yes" ]; then
     resp=""
     # O xbps roda este script com /bin/sh (dash), que não tem
@@ -127,7 +140,7 @@ post_install() {
     if [ -t 1 ] && { : </dev/tty; } 2>/dev/null; then
       # Pergunta em branco, teclas em amarelo (destaca das linhas do log)
       prompt=$(printf '%s[*]%s %s - %s' "$CYAN" "${BLACK}$pkgname" "${RST}" "${WHITE}")
-      prompt="${prompt}Configurações de $user: aplicar [${YELLOW}t${WHITE}]odas (com backup) ou só as [${YELLOW}N${WHITE}]ovas? ${RESET}"
+      prompt="${prompt}Configurações de $user: aplicar [${YELLOW}t${WHITE}]odas (com backup) ou [${YELLOW}m${WHITE}]anter? ${RESET}"
       resp=$(bash -c 'read -r -t 30 -p "$1" r </dev/tty >&2 || echo >&2; printf "%s" "$r"' _ "$prompt") || true
     fi
   fi
@@ -139,9 +152,8 @@ post_install() {
       /usr/local/bin/voidbr-copy-skel-inc --user "$user" --force --quiet || true
       ;;
     *)
-      # Copia só o que ainda não existe no HOME
-      log "Aplicando novas configuracoes para $user"
-      /usr/local/bin/voidbr-copy-skel-inc --user "$user" --only-new --quiet || true
+      # Manter: não mexe na pasta do usuário
+      log "Configuracoes de $user mantidas"
       ;;
   esac
 
