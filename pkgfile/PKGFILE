@@ -132,16 +132,18 @@ post_install() {
   # Atualização: pergunta, se houver terminal: [t]odas ou [m]anter. Só as
   # novas não: misturar a configuração do usuário com a do VoidBR quebra o
   # ambiente (ex.: Plasma). Sem terminal, ou sem resposta em 30s: manter.
+  # Quem responde Manter (m ou Enter) fica no modo Usuário (voidbr-modo): as
+  # próximas atualizações não perguntam mais. Sem resposta: mantém sem marcar.
   if [ "${update:-}" = "yes" ]; then
-    resp=""
+    resp="-"
     # O xbps roda este script com /bin/sh (dash), que não tem
     # "read -t/-p"; a pergunta com tempo limite vai pelo bash,
     # lendo direto do terminal. Prefixo no mesmo formato do log().
     if [ -t 1 ] && { : </dev/tty; } 2>/dev/null; then
       # Pergunta em branco, teclas em amarelo (destaca das linhas do log)
       prompt=$(printf '%s[*]%s %s - %s' "$CYAN" "${BLACK}$pkgname" "${RST}" "${WHITE}")
-      prompt="${prompt}Configurações de $user: aplicar [${YELLOW}t${WHITE}]odas (com backup) ou [${YELLOW}m${WHITE}]anter? ${RESET}"
-      resp=$(bash -c 'read -r -t 30 -p "$1" r </dev/tty >&2 || echo >&2; printf "%s" "$r"' _ "$prompt") || true
+      prompt="${prompt}Configurações de $user: aplicar [${YELLOW}t${WHITE}]odas (com backup) ou [${YELLOW}m${WHITE}]anter (modo Usuário)? ${RESET}"
+      resp=$(bash -c 'read -r -t 30 -p "$1" r </dev/tty >&2 || { echo >&2; printf -- "-"; exit 0; }; printf "%s" "$r"' _ "$prompt") || true
     fi
   fi
 
@@ -151,9 +153,20 @@ post_install() {
       log "Aplicando configuracoes padrao para $user"
       /usr/local/bin/voidbr-copy-skel-inc --user "$user" --force --quiet || true
       ;;
+    -)
+      # Sem resposta (30s ou sem terminal): mantém, sem marcar; pergunta de novo na próxima
+      log "Configuracoes de $user mantidas (sem resposta)"
+      ;;
     *)
-      # Manter: não mexe na pasta do usuário
-      log "Configuracoes de $user mantidas"
+      # Manter (m ou Enter): não mexe na pasta e marca o modo Usuário
+      log "Configuracoes de $user mantidas: modo Usuario ativado (voltar ao padrao: voidbr-modo voidbr ou o Tweaks)"
+      local casa_cfg grupo_cfg
+      casa_cfg=$(getent passwd "$user" | cut -d: -f6)
+      grupo_cfg=$(id -gn "$user" 2>/dev/null) || grupo_cfg="$user"
+      { [ -d "$casa_cfg/.config" ] || install -d -o "$user" -g "$grupo_cfg" "$casa_cfg/.config"; } &&
+        install -d -o "$user" -g "$grupo_cfg" "$casa_cfg/.config/voidbr" &&
+        printf 'usuario\n' >"$casa_cfg/.config/voidbr/modo" &&
+        chown "$user:$grupo_cfg" "$casa_cfg/.config/voidbr/modo" || true
       ;;
   esac
 
