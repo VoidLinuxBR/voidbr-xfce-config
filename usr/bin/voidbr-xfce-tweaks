@@ -3,7 +3,7 @@
 #
 #   voidbr-xfce-tweaks
 #   Created: sáb 24 out 2026 12:40:00 -04
-#   Altered: sáb 12 dez 2026 08:50:00 -04
+#   Altered: ter 15 dez 2026 12:54:18 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, ChiliLinux Development Team <https://chililinux.com> <https://github.com/chililinux>
@@ -59,6 +59,12 @@
 #     da janela "VoidBR XFCE Tweaks", como nos outros voidbr-*-tweaks.
 #   - v1.9 (2026-12-12): Na aba "🌐 Idioma e região" a barra de botões de baixo
 #     some (cada parte da aba tem o próprio botão; eram dois "Aplicar").
+#   - v1.10 (2026-12-15): Modo de configuração e perfis (voidbr_modo_ui, do
+#     voidbr-utils): botão "👤 Usuário" (configuração própria: as atualizações
+#     dos pacotes não mexem na pasta; pode restaurar a guardada), botão
+#     "🗂️ Perfis" (salvar/carregar perfis e restaurar backups) e o modo na
+#     barra de status. "↩️ Padrão VoidBR" marca o modo ao Aplicar (antes de
+#     gravar; ao sair do modo Usuário, a configuração dele é guardada).
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -127,7 +133,7 @@ gettext.bindtextdomain("voidbr-xfce-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-xfce-tweaks")
 _ = gettext.gettext
 
-VERSAO = "1.9"
+VERSAO = "1.10"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
 CACHE = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
@@ -1297,6 +1303,13 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         # cada parte tem o próprio botão, o ✅ Aplicar daqui não mexe nela
         self.pagina_teclado = None
         sys.path.insert(0, "/usr/lib/voidbr")
+        # modo de configuração (VoidBR / Padrão / Usuário) e perfis: vêm do voidbr-utils
+        try:
+            import voidbr_modo_ui
+            self.modo_ui = voidbr_modo_ui
+        except ImportError:
+            self.modo_ui = None  # voidbr-utils antigo: o app segue sem o modo
+        self.modo_pendente = None
         try:
             import voidbr_regiao_aba
             rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
@@ -1344,6 +1357,10 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.botao_aplicar = Gtk.Button(label=_("✅ Aplicar"))
         self.botao_aplicar.add_css_class("botao-verde")
         self.botao_aplicar.connect("clicked", self.ao_clicar_aplicar)
+        if self.modo_ui:
+            linha.append(self.modo_ui.criar_botao_usuario(self, "XFCE", self.ao_mudar_modo))
+            if hasattr(self.modo_ui, "criar_botao_perfis"):  # voidbr-utils antigo não tem
+                linha.append(self.modo_ui.criar_botao_perfis(self, self.ao_mudar_modo))
         linha.append(self.botao_padrao)
         linha.append(self.botao_aplicar)
         caixa.append(linha)
@@ -1602,8 +1619,9 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         }
 
     def carregar_valores(self):
+        self.modo_pendente = None
         self._mostrar(self._valores_atuais())
-        self.label_status.set_text(self._resumo_compositor())
+        self.status(self._resumo_compositor())
 
     def _resumo_compositor(self):
         if sessao_wayland():
@@ -1623,14 +1641,30 @@ class JanelaTweaks(Gtk.ApplicationWindow):
 
     def ao_clicar_padrao(self, botao):
         self._mostrar(PADRAO)
-        self.label_status.set_text(_("↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."))
+        self.modo_pendente = "voidbr"
+        self.status(_("↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."))
+
+    def ao_mudar_modo(self, texto):
+        # botões "👤 Usuário" e "🗂️ Perfis": a configuração pode ter mudado
+        self.carregar_valores()
+        self.status(texto)
 
     def status(self, texto):
         """Linha de status (a aba "Tela de login" também escreve aqui)."""
+        if self.modo_ui:
+            texto = "%s\n%s" % (texto, self.modo_ui.texto_status("XFCE"))
         self.label_status.set_text(texto)
         return False
 
     def ao_clicar_aplicar(self, botao):
+        # botão de padrão: marca o modo ANTES de gravar (ao sair do modo Usuário,
+        # o voidbr-modo guarda a configuração dele, que ainda está intacta)
+        if self.modo_pendente and self.modo_ui:
+            ok, msg = self.modo_ui.marcar(self.modo_pendente)
+            if not ok:
+                self.status("⚠️ " + msg)
+                return
+        self.modo_pendente = None
         # a tela de login (aba do voidbr-sddm-themes) vai junto no mesmo Aplicar
         pendente = getattr(self.aba_login, "pendente", None)  # aba antiga não tem
         if pendente is not None and pendente():
@@ -1638,7 +1672,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         v = self._coletar()
         self.botao_aplicar.set_sensitive(False)
         self.botao_padrao.set_sensitive(False)
-        self.label_status.set_text(_("⏳ Aplicando…"))
+        self.status(_("⏳ Aplicando…"))
         threading.Thread(target=self._aplicar, args=(v,), daemon=True).start()
 
     def _aplicar(self, v):
@@ -1731,12 +1765,12 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.botao_padrao.set_sensitive(True)
         self._mostrar(self._valores_atuais())
         if erros:
-            self.label_status.set_text("❌ " + " | ".join(erros))
+            self.status("❌ " + " | ".join(erros))
         else:
             texto = _("✅ Aplicado.") + "   •   " + self._resumo_compositor()
             if getattr(self.aba_login, "ocupado", False):
                 texto += "   •   " + _("🔐 Tela de login: esperando a senha de administrador…")
-            self.label_status.set_text(texto)
+            self.status(texto)
         return False
 
     # ----- fonte do app -----
