@@ -3,7 +3,7 @@
 #
 #   voidbr-xfce-tweaks
 #   Created: sáb 24 out 2026 12:40:00 -04
-#   Altered: ter 15 dez 2026 12:54:18 -04
+#   Altered: qua 16 dez 2026 07:23:00 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, ChiliLinux Development Team <https://chililinux.com> <https://github.com/chililinux>
@@ -65,6 +65,16 @@
 #     "🗂️ Perfis" (salvar/carregar perfis e restaurar backups) e o modo na
 #     barra de status. "↩️ Padrão VoidBR" marca o modo ao Aplicar (antes de
 #     gravar; ao sair do modo Usuário, a configuração dele é guardada).
+#   - v2.0 (2026-12-16): As mesmas abas dos outros voidbr-*-tweaks, mantendo as
+#     do XFCE: 🎨 Aparência (tema dos apps, ícones, cursor e fonte), 🧱 Painel
+#     (tamanho e esconder da barra e da dock), 🖼️ Papel de parede, ⌨️ Teclado,
+#     mouse e touchpad, 🗂️ Áreas de trabalho, e a aba Moldura virou 🪟 Janelas
+#     (foco segue o mouse, levantar a janela em foco, encaixar nas bordas). No
+#     X11 grava pelo xfconf (xsettings, xfwm4, xfce4-panel, xfce4-desktop,
+#     keyboards e pointers, com os mesmos nomes do xfsettingsd); no Wayland, o
+#     que é do labwc vai para o rc.xml dele. Essas abas gravam só o que mudou.
+#     Botão "🔵 Padrão XFCE": os padrões do próprio XFCE (sem Visual Mac, sem
+#     transparências, compositor do xfwm4).
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -133,7 +143,7 @@ gettext.bindtextdomain("voidbr-xfce-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-xfce-tweaks")
 _ = gettext.gettext
 
-VERSAO = "1.10"
+VERSAO = "2.0"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
 CACHE = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
@@ -274,6 +284,11 @@ label {
     font-size: 11px;
 }
 
+.titulo-secao {
+    color: #7aa2f7;
+    font-weight: bold;
+}
+
 .botao-verde {
     background: linear-gradient(180deg, #34d399, #059669);
     color: white;
@@ -291,6 +306,15 @@ label {
     padding: 10px 14px;
 }
 .botao-laranja:hover { background: #fbbf24; }
+.botao-azul {
+    background: linear-gradient(180deg, #60a5fa, #2563eb);
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 6px 14px;
+}
+.botao-azul:hover { background: #60a5fa; }
+.aviso { color: #f0a020; }
 
 .botao-cinza {
     background: linear-gradient(180deg, #9ca3af, #6b7280);
@@ -742,6 +766,12 @@ CHAVES_LABWC = {
     "raio": "theme/cornerRadius",
     "sombras": "theme/dropShadows",
     "botoes": "theme/titlebar/layout",
+    # abas Janelas e Teclado no Wayland (labwc-config(5))
+    "foco_mouse": "focus/followMouse",
+    "levantar": "focus/raiseOnFocus",
+    "repeticao": "keyboard/repeatRate",
+    "atraso": "keyboard/repeatDelay",
+    "numlock": "keyboard/numlock",
 }
 
 
@@ -797,6 +827,390 @@ def labwc_tema_existe(nome):
                for b in bases for sub in ("labwc", "openbox-3"))
 
 
+def labwc_libinput_gravar(categoria, valores):
+    """<libinput><device category="touchpad|non-touch"> com as chaves dadas."""
+    arvore = _labwc_abrir()
+    raiz = arvore.getroot()
+    lib = _labwc_no(raiz, "libinput")
+    disp = next((d for d in lib.findall("device") if d.get("category") == categoria), None)
+    if disp is None:
+        disp = ET.SubElement(lib, "device", category=categoria)
+    for chave, valor in valores.items():
+        _labwc_no(disp, chave).text = str(valor)
+    ET.indent(arvore, space="  ")
+    arvore.write(LABWC_RC, encoding="UTF-8", xml_declaration=True)
+
+
+def labwc_libinput_ler(categoria):
+    try:
+        raiz = _labwc_abrir().getroot()
+    except (OSError, ET.ParseError):
+        return {}
+    lib = raiz.find("libinput")
+    disp = None if lib is None else next(
+        (d for d in lib.findall("device") if d.get("category") == categoria), None)
+    if disp is None:
+        return {}
+    return {f.tag: (f.text or "").strip() for f in disp}
+
+
+def labwc_areas(numero=None):
+    """Lê ou grava <desktops number="N"/>."""
+    try:
+        arvore = _labwc_abrir()
+    except (OSError, ET.ParseError):
+        return None
+    no = _labwc_no(arvore.getroot(), "desktops")
+    if numero is None:
+        try:
+            return int(no.get("number") or 4)
+        except ValueError:
+            return 4
+    no.set("number", str(int(numero)))
+    ET.indent(arvore, space="  ")
+    arvore.write(LABWC_RC, encoding="UTF-8", xml_declaration=True)
+    return int(numero)
+
+
+# ----- abas Aparência, Painel, Papel, Janelas, Teclado e Áreas (2.0) -----
+# Os padrões do XFCE vêm do /etc/xdg/xfce4/xfconf (instalado pelos pacotes do XFCE)
+# e os do VoidBR do /etc/skel; o que faltar usa a reserva (padrão do programa).
+
+XFCONF_SISTEMA = "/etc/xdg/xfce4/xfconf/xfce-perchannel-xml"
+XFCONF_SKEL = "/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml"
+PAPEL_VOIDBR = "/usr/share/backgrounds/voidbr/voidbr-wallpaper.avif"
+PAPEL_PASTAS = ["/usr/share/backgrounds/voidbr", "/usr/share/backgrounds/xfce",
+                os.path.join(os.path.expanduser("~"), ".local", "share", "backgrounds")]
+PAPEL_EXT = (".avif", ".jpg", ".jpeg", ".png", ".webp", ".jxl", ".svg")
+ESCONDER = [(0, _("Nunca")), (1, _("Quando uma janela encostar")), (2, _("Sempre"))]
+
+# chave do app -> (canal, propriedade, tipo do xfconf, reserva)
+CAMPOS_XF = {
+    "gtk_tema": ("xsettings", "/Net/ThemeName", "string", "Adwaita"),
+    "icones": ("xsettings", "/Net/IconThemeName", "string", "Adwaita"),
+    "cursor": ("xsettings", "/Gtk/CursorThemeName", "string", "default"),
+    "fonte": ("xsettings", "/Gtk/FontName", "string", "Sans 10"),
+    "foco_mouse": ("xfwm4", "/general/click_to_focus", "bool", True),   # invertido
+    "levantar": ("xfwm4", "/general/raise_on_focus", "bool", False),
+    "encaixar": ("xfwm4", "/general/tile_on_move", "bool", True),
+    "areas_num": ("xfwm4", "/general/workspace_count", "int", 4),
+    "areas_volta": ("xfwm4", "/general/wrap_workspaces", "bool", False),
+    "areas_rolar": ("xfwm4", "/general/scroll_workspaces", "bool", True),
+    "numlock": ("keyboards", "/Default/Numlock", "bool", False),
+    "repeticao": ("keyboards", "/Default/KeyRepeat/Rate", "int", 20),
+    "atraso": ("keyboards", "/Default/KeyRepeat/Delay", "int", 500),
+}
+# Valores do libinput quando o dispositivo ainda não tem nada gravado
+PADRAO_ENTRADA = {"toque": False, "natural": False, "digitando": True, "velocidade": 0.0,
+                  "natural_mouse": False, "velocidade_mouse": 0.0}
+
+
+def _xml_prop(pasta, canal, prop):
+    """Valor de uma propriedade num XML do xfconf (None se não houver)."""
+    try:
+        raiz = ET.parse(os.path.join(pasta, canal + ".xml")).getroot()
+    except (OSError, ET.ParseError):
+        return None
+    no = raiz
+    for parte in prop.strip("/").split("/"):
+        no = next((p for p in no.findall("property") if p.get("name") == parte), None)
+        if no is None:
+            return None
+    return no.get("value")
+
+
+def _converter(texto, tipo, reserva):
+    if texto is None:
+        return reserva
+    if tipo == "bool":
+        return texto.strip().lower() == "true"
+    if tipo in ("int", "uint"):
+        try:
+            return int(float(texto))
+        except ValueError:
+            return reserva
+    return texto
+
+
+def _campos_de(ler):
+    """CAMPOS_XF lidos por ler(canal, prop) (texto ou None)."""
+    v = {}
+    for k, (canal, prop, tipo, reserva) in CAMPOS_XF.items():
+        v[k] = _converter(ler(canal, prop), tipo, reserva)
+    v["foco_mouse"] = not v["foco_mouse"]
+    return v
+
+
+def extras_atuais():
+    v = _campos_de(xfconf_ler)
+    if sessao_wayland():  # o que é do labwc no Wayland
+        lw = labwc_ler()
+        v["foco_mouse"] = (lw.get("foco_mouse") or "no") == "yes"
+        v["levantar"] = (lw.get("levantar") or "no") == "yes"
+        v["numlock"] = (lw.get("numlock") or "off") == "on"
+        v["repeticao"] = _converter(lw.get("repeticao"), "int", 25)
+        v["atraso"] = _converter(lw.get("atraso"), "int", 600)
+        v["areas_num"] = labwc_areas() or 4
+    v.update(entrada_ler())
+    v.update(paineis_ler())
+    v["papel"] = papel_ler()
+    return v
+
+
+def extras_xfce():
+    """Padrão XFCE: os XMLs do /etc/xdg (do XFCE); painéis e papel ficam como estão."""
+    v = _campos_de(lambda c, p: _xml_prop(XFCONF_SISTEMA, c, p))
+    v.update(PADRAO_ENTRADA, numlock=False, repeticao=20, atraso=500)
+    return v
+
+
+def extras_voidbr():
+    """Padrão VoidBR: os XMLs do /etc/skel; o que faltar, o padrão do XFCE."""
+    xfce = extras_xfce()
+    v = _campos_de(lambda c, p: _xml_prop(XFCONF_SKEL, c, p) or _xml_prop(XFCONF_SISTEMA, c, p))
+    v.update({k: xfce[k] for k in PADRAO_ENTRADA})
+    v["papel"] = PAPEL_VOIDBR
+    for i, pid in enumerate(("1", "2")):
+        tam = _xml_prop(XFCONF_SKEL, "xfce4-panel", f"/panels/panel-{pid}/size")
+        esc = _xml_prop(XFCONF_SKEL, "xfce4-panel", f"/panels/panel-{pid}/autohide-behavior")
+        v[f"painel{i}_tamanho"] = _converter(tam, "int", None)
+        v[f"painel{i}_esconder"] = _converter(esc, "int", 0)
+    return v
+
+
+# --- painéis: o 1º (barra) e o 2º (dock, no Visual Mac) ---
+
+def paineis_ler():
+    v = {}
+    ids = ids_paineis()
+    for i in range(2):
+        if i < len(ids):
+            base = f"/panels/panel-{ids[i]}"
+            v[f"painel{i}_tamanho"] = _converter(xfconf_ler("xfce4-panel", base + "/size"),
+                                                 "int", 30)
+            v[f"painel{i}_esconder"] = _converter(
+                xfconf_ler("xfce4-panel", base + "/autohide-behavior"), "int", 0)
+        else:
+            v[f"painel{i}_tamanho"] = v[f"painel{i}_esconder"] = None
+    return v
+
+
+def paineis_gravar(v, antes):
+    ids, feito = ids_paineis(), []
+    for i in range(min(2, len(ids))):
+        base = f"/panels/panel-{ids[i]}"
+        for k, prop in (("tamanho", "/size"), ("esconder", "/autohide-behavior")):
+            chave = f"painel{i}_{k}"
+            if v.get(chave) is not None and v[chave] != antes.get(chave):
+                xfconf_gravar("xfce4-panel", base + prop, "uint", int(v[chave]))
+                feito.append(chave)
+    return feito
+
+
+# --- papel de parede: todas as propriedades last-image do xfdesktop ---
+
+def _props_papel():
+    saida = _xfconf(["-c", "xfce4-desktop", "-l"]) or ""
+    return [p.strip() for p in saida.splitlines()
+            if p.strip().startswith("/backdrop/") and p.strip().endswith("/last-image")]
+
+
+def papel_ler():
+    for prop in _props_papel():
+        valor = xfconf_ler("xfce4-desktop", prop)
+        if valor:
+            return valor
+    return _xml_prop(XFCONF_SKEL, "xfce4-desktop",
+                     "/backdrop/screen0/monitor0/workspace0/last-image") or PAPEL_VOIDBR
+
+
+def papel_gravar(caminho):
+    props = _props_papel() or ["/backdrop/screen0/monitor0/workspace0/last-image"]
+    for prop in props:
+        xfconf_gravar("xfce4-desktop", prop, "string", caminho)
+
+
+def papeis():
+    lista, vistos = [], set()
+    for pasta in PAPEL_PASTAS:
+        try:
+            nomes = sorted(os.listdir(pasta), key=str.lower)
+        except OSError:
+            continue
+        for nome in nomes:
+            arq = os.path.join(pasta, nome)
+            if nome.lower().endswith(PAPEL_EXT) and os.path.isfile(arq):
+                real = os.path.realpath(arq)
+                if real not in vistos:
+                    vistos.add(real)
+                    lista.append((real, nome_papel(real)))
+    return lista
+
+
+def nome_papel(caminho):
+    return os.path.splitext(os.path.basename(caminho))[0].replace("_", " ").replace("-", " ")
+
+
+# --- mouse e touchpad (X11: canal pointers, com o nome que o xfsettingsd usa) ---
+
+def nome_xfconf(nome):
+    """Igual a xfce_pointers_helper_device_xfconf_name (xfsettingsd/pointers.c)."""
+    saida = []
+    for c in nome:
+        if c.isascii() and (c.isalnum() or c in "_-"):
+            saida.append(c)
+        elif c == " ":
+            saida.append("_")
+    return "".join(saida)
+
+
+def dispositivos():
+    """[(nome no xfconf, é touchpad)] dos mouses e touchpads ligados (xinput)."""
+    try:
+        saida = subprocess.run(["xinput", "list"], capture_output=True, text=True,
+                               timeout=5).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return []
+    lista = []
+    for linha in saida.splitlines():
+        if "slave  pointer" not in linha or "XTEST" in linha:
+            continue
+        nome = re.sub(r"^[^A-Za-z0-9]*", "", linha.split("id=")[0]).strip()
+        if nome:
+            lista.append((nome_xfconf(nome), "touchpad" in nome.lower()))
+    return lista
+
+
+def _acel_de_xfce(valor):
+    """O xfsettingsd guarda a aceleração de 0.1 a 10 e passa (a/5)-1 ao libinput."""
+    try:
+        return round(max(-1.0, min(1.0, float(valor) / 5 - 1.0)), 1)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def entrada_ler():
+    v = dict(PADRAO_ENTRADA)
+    if sessao_wayland():
+        tp, ms = labwc_libinput_ler("touchpad"), labwc_libinput_ler("non-touch")
+        sim = lambda d, k, p: (d[k] == "yes") if k in d else p
+        v.update(toque=sim(tp, "tap", False), natural=sim(tp, "naturalScroll", False),
+                 digitando=sim(tp, "disableWhileTyping", True),
+                 natural_mouse=sim(ms, "naturalScroll", False))
+        for k, d in (("velocidade", tp), ("velocidade_mouse", ms)):
+            try:
+                v[k] = round(float(d.get("pointerSpeed", 0)), 1)
+            except ValueError:
+                pass
+        return v
+    vistos = set()
+    for nome, touchpad in dispositivos():
+        if touchpad in vistos:
+            continue  # o primeiro de cada tipo manda
+        vistos.add(touchpad)
+        sufixo = "" if touchpad else "_mouse"
+        rev = xfconf_ler("pointers", f"/{nome}/ReverseScrolling")
+        if rev is not None:
+            v["natural" + sufixo] = rev.lower() == "true"
+        acel = xfconf_ler("pointers", f"/{nome}/Acceleration")
+        if acel is not None:
+            v["velocidade" + sufixo] = _acel_de_xfce(acel)
+        if touchpad:
+            for k, prop in (("toque", "libinput_Tapping_Enabled"),
+                            ("digitando", "libinput_Disable_While_Typing_Enabled")):
+                val = xfconf_ler("pointers", f"/{nome}/Properties/{prop}")
+                if val is not None:
+                    v[k] = val.strip() == "1"
+    return v
+
+
+def entrada_gravar(v, antes):
+    mudou = lambda *ks: any(v.get(k) is not None and v[k] != antes.get(k) for k in ks)
+    feito = []
+    if sessao_wayland():
+        if mudou("toque", "natural", "digitando", "velocidade"):
+            labwc_libinput_gravar("touchpad", {
+                "tap": "yes" if v["toque"] else "no",
+                "naturalScroll": "yes" if v["natural"] else "no",
+                "disableWhileTyping": "yes" if v["digitando"] else "no",
+                "pointerSpeed": "%.1f" % v["velocidade"]})
+            feito.append("touchpad")
+        if mudou("natural_mouse", "velocidade_mouse"):
+            labwc_libinput_gravar("non-touch", {
+                "naturalScroll": "yes" if v["natural_mouse"] else "no",
+                "pointerSpeed": "%.1f" % v["velocidade_mouse"]})
+            feito.append("mouse")
+        return feito
+    for nome, touchpad in dispositivos():
+        sufixo = "" if touchpad else "_mouse"
+        if not mudou("natural" + sufixo, "velocidade" + sufixo,
+                     *(("toque", "digitando") if touchpad else ())):
+            continue
+        xfconf_gravar("pointers", f"/{nome}/ReverseScrolling", "bool",
+                      "true" if v["natural" + sufixo] else "false")
+        xfconf_gravar("pointers", f"/{nome}/Acceleration", "double",
+                      "%.1f" % ((v["velocidade" + sufixo] + 1.0) * 5))
+        if touchpad:
+            xfconf_gravar("pointers", f"/{nome}/Properties/libinput_Tapping_Enabled", "int",
+                          1 if v["toque"] else 0)
+            xfconf_gravar("pointers", f"/{nome}/Properties/libinput_Disable_While_Typing_Enabled",
+                          "int", 1 if v["digitando"] else 0)
+        feito.append("touchpad" if touchpad else "mouse")
+    return list(dict.fromkeys(feito))
+
+
+def extras_gravar(v, antes, mac):
+    """Grava só o que mudou nas abas novas. Retorna a lista de erros."""
+    erros = []
+    mudou = lambda k: v.get(k) is not None and v[k] != antes.get(k)
+    wayland = sessao_wayland()
+    try:
+        for k, (canal, prop, tipo, _r) in CAMPOS_XF.items():
+            if not mudou(k):
+                continue
+            if k == "gtk_tema" and mac:
+                continue  # com o Visual Mac, o tema dos apps é o dele
+            if wayland and k in ("foco_mouse", "levantar", "numlock", "repeticao", "atraso",
+                                 "areas_num"):
+                continue  # vão para o labwc, logo abaixo
+            valor = v[k]
+            if k == "foco_mouse":
+                valor = not valor
+            if tipo == "bool":
+                valor = "true" if valor else "false"
+            xfconf_gravar(canal, prop, tipo, valor)
+            if k == "numlock":  # o xfsettingsd só usa o Numlock se for para lembrar
+                xfconf_gravar("keyboards", "/Default/RestoreNumlock", "bool", "true")
+        if not wayland and (mudou("repeticao") or mudou("atraso")):
+            xfconf_gravar("keyboards", "/Default/KeyRepeat", "bool", "true")
+        paineis_gravar(v, antes)
+        if mudou("papel"):
+            papel_gravar(v["papel"])
+    except Exception as e:  # noqa: BLE001 - mostrar qualquer falha no status
+        erros.append(f"xfconf: {e}")
+    try:
+        if wayland:
+            lw = {}
+            for k, sim, nao in (("foco_mouse", "yes", "no"), ("levantar", "yes", "no"),
+                                ("numlock", "on", "off")):
+                if mudou(k):
+                    lw[k] = sim if v[k] else nao
+            for k in ("repeticao", "atraso"):
+                if mudou(k):
+                    lw[k] = int(v[k])
+            if lw:
+                labwc_gravar(lw)
+            if mudou("areas_num"):
+                labwc_areas(v["areas_num"])
+                rodar(["labwc", "--reconfigure"], timeout=10)
+        entrada_gravar(v, antes)
+        if wayland:
+            rodar(["labwc", "--reconfigure"], timeout=10)
+    except (OSError, ET.ParseError) as e:
+        erros.append(f"labwc: {e}")
+    return erros
+
+
 # ----- correções no login (--corrigir, chamado pelo voidbr-mac-sessao) -----
 
 def _tema_escuro(nome):
@@ -821,6 +1235,32 @@ def _dirs_dados(sub):
     dados = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
     return [os.path.join(dados, sub), os.path.expanduser(f"~/.{sub}"),
             f"/usr/share/{sub}", f"/usr/local/share/{sub}"]
+
+
+def _temas(sub, teste):
+    nomes = set()
+    for base in _dirs_dados(sub):
+        try:
+            for nome in os.listdir(base):
+                if teste(os.path.join(base, nome)):
+                    nomes.add(nome)
+        except OSError:
+            pass
+    return sorted(nomes, key=str.lower)
+
+
+def temas_gtk():
+    return _temas("themes", lambda d: os.path.isdir(os.path.join(d, "gtk-3.0")))
+
+
+def temas_icones():
+    return _temas("icons", lambda d: os.path.isfile(os.path.join(d, "index.theme"))
+                  and os.path.isdir(d) and any(os.path.isdir(os.path.join(d, x))
+                                               for x in os.listdir(d) if x != "cursors"))
+
+
+def temas_cursor():
+    return _temas("icons", lambda d: os.path.isdir(os.path.join(d, "cursors")))
 
 
 def gtk_tema_existe(nome):
@@ -1286,8 +1726,9 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         titulo = Gtk.Label(label="🎨 VoidBR XFCE Tweaks", xalign=0)
         titulo.add_css_class("titulo-app")
         caixa.append(titulo)
-        sub = Gtk.Label(label=_("Efeitos, transparências, mosaico, moldura, escala, Visual Mac, idioma e região"),
-                        xalign=0)
+        sub = Gtk.Label(label=_("Efeitos, transparências, mosaico, janelas, aparência, painel, papel "
+                                "de parede, teclado, áreas de trabalho, escala, Visual Mac, idioma "
+                                "e região"), xalign=0, wrap=True)
         sub.add_css_class("subtitulo")
         caixa.append(sub)
 
@@ -1296,8 +1737,14 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         abas.append_page(self._aba_efeitos(), Gtk.Label(label=_("✨ Efeitos")))
         abas.append_page(self._aba_transparencia(), Gtk.Label(label=_("💧 Transparência")))
         abas.append_page(self._aba_mosaico(), Gtk.Label(label=_("🧩 Mosaico")))
-        abas.append_page(self._aba_moldura(), Gtk.Label(label=_("🪟 Moldura")))
+        abas.append_page(self._aba_moldura(), Gtk.Label(label=_("🪟 Janelas")))
+        abas.append_page(self._aba_aparencia(), Gtk.Label(label=_("🎨 Aparência")))
+        abas.append_page(self._aba_painel(), Gtk.Label(label=_("🧱 Painel")))
+        abas.append_page(self._aba_papel(), Gtk.Label(label=_("🖼️ Papel de parede")))
+        abas.append_page(self._aba_teclado(), Gtk.Label(label=_("⌨️ Teclado, mouse e touchpad")))
+        abas.append_page(self._aba_areas(), Gtk.Label(label=_("🗂️ Áreas de trabalho")))
         abas.append_page(self._aba_tela(), Gtk.Label(label=_("🖥️ Tela")))
+        abas.set_scrollable(True)
         abas.append_page(self._aba_mac(), Gtk.Label(label=_("🍎 Visual Mac")))
         # aba "Idioma e região": vem do voidbr-utils (só aparece se ele estiver instalado);
         # cada parte tem o próprio botão, o ✅ Aplicar daqui não mexe nela
@@ -1351,6 +1798,9 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         # --- Botões ---
         linha = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         linha.set_halign(Gtk.Align.END)
+        self.botao_xfce = Gtk.Button(label=_("🔵 Padrão XFCE"))
+        self.botao_xfce.add_css_class("botao-azul")
+        self.botao_xfce.connect("clicked", self.ao_clicar_padrao_xfce)
         self.botao_padrao = Gtk.Button(label=_("↩️ Padrão VoidBR"))
         self.botao_padrao.add_css_class("botao-laranja")
         self.botao_padrao.connect("clicked", self.ao_clicar_padrao)
@@ -1361,6 +1811,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             linha.append(self.modo_ui.criar_botao_usuario(self, "XFCE", self.ao_mudar_modo))
             if hasattr(self.modo_ui, "criar_botao_perfis"):  # voidbr-utils antigo não tem
                 linha.append(self.modo_ui.criar_botao_perfis(self, self.ao_mudar_modo))
+        linha.append(self.botao_xfce)
         linha.append(self.botao_padrao)
         linha.append(self.botao_aplicar)
         caixa.append(linha)
@@ -1474,6 +1925,24 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         g.attach(atalhos, 0, g._linha, 3, 1)
         return g
 
+    def _secao(self, grade, texto):
+        rot = Gtk.Label(label=texto, xalign=0)
+        rot.add_css_class("titulo-secao")
+        rot.set_margin_top(6)
+        grade.attach(rot, 0, grade._linha, 3, 1)
+        grade._linha += 1
+
+    def _aviso(self, grade, texto):
+        rot = Gtk.Label(label=texto, xalign=0, wrap=True)
+        rot.add_css_class("aviso")
+        grade.attach(rot, 0, grade._linha, 3, 1)
+        grade._linha += 1
+
+    def _rolar(self, grade):
+        rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+        rolagem.set_child(grade)
+        return rolagem
+
     def _aba_moldura(self):
         g = self._grade()
         self.temas = listar_temas_xfwm4()
@@ -1481,7 +1950,217 @@ class JanelaTweaks(Gtk.ApplicationWindow):
                                    _("Moldura e barra de título das janelas. "
                                    "Muda na hora, sem reiniciar a sessão. "
                                    "Com o Visual Mac ligado, a moldura é a dele."))
-        return g
+        self._secao(g, _("Foco"))
+        self.sw_foco = self._chave(g, _("Foco segue o mouse"),
+                                   _("A janela sob o mouse recebe o teclado, sem precisar clicar."))
+        self.sw_levantar = self._chave(g, _("Levantar a janela em foco"),
+                                       _("A janela que recebe o foco vem para a frente."))
+        self._secao(g, _("Posição"))
+        self.sw_encaixar = self._chave(g, _("Encaixar nas bordas"),
+                                       _("Arrastar a janela até a borda ocupa meia tela; até o "
+                                         "topo, maximiza."))
+        if sessao_wayland():
+            self.sw_encaixar.set_sensitive(False)
+        return self._rolar(g)
+
+    def _aba_aparencia(self):
+        g = self._grade()
+        self.op_gtk, self.op_icones, self.op_cursor = temas_gtk(), temas_icones(), temas_cursor()
+        self.dd_gtk = self._lista(g, _("Tema dos apps (GTK)"), self.op_gtk or ["Adwaita"],
+                                  _("Com o Visual Mac ligado, o tema dos apps é o dele."))
+        self.dd_icones = self._lista(g, _("Ícones"), self.op_icones or ["Adwaita"])
+        self.dd_cursor = self._lista(g, _("Cursor"), self.op_cursor or ["default"])
+        self._rotulo(g, _("Fonte da interface"))
+        self.bt_fonte = Gtk.FontDialogButton(dialog=Gtk.FontDialog(modal=True))
+        self.bt_fonte.set_use_font(True)
+        g.attach(self.bt_fonte, 1, g._linha, 2, 1)
+        g._linha += 1
+        return self._rolar(g)
+
+    def _aba_painel(self):
+        g = self._grade()
+        self.w_painel = []
+        for i, titulo in enumerate((_("Barra (1º painel)"), _("Dock (2º painel)"))):
+            self._secao(g, titulo)
+            tam = self._escala(g, _("Tamanho"), 16, 96, 1, " px")
+            esc = self._lista(g, _("Esconder automaticamente"), [t for _v, t in ESCONDER])
+            self.w_painel.append((tam, esc))
+        self._aviso(g, _("A transparência dos painéis fica na aba 💧 Transparência. Com o "
+                         "Visual Mac, a barra é a do topo e a dock é a de baixo."))
+        return self._rolar(g)
+
+    def _aba_papel(self):
+        g = self._grade()
+        self.op_papel = papeis()
+        self.dd_papel = self._lista(g, _("Imagem"), [n for _c, n in self.op_papel] or ["—"],
+                                    _("Imagens do VoidBR, do XFCE e de ~/.local/share/backgrounds."))
+        self.dd_papel.connect("notify::selected", self._ao_escolher_lista)
+        self._rotulo(g, _("Escolhida"))
+        self.l_papel = Gtk.Label(xalign=1, ellipsize=Pango.EllipsizeMode.START, hexpand=True)
+        g.attach(self.l_papel, 1, g._linha, 1, 1)
+        b = Gtk.Button(label=_("🖼️ Escolher…"))
+        b.connect("clicked", self.ao_escolher_papel)
+        g.attach(b, 2, g._linha, 1, 1)
+        g._linha += 1
+        self._aviso(g, _("Vale para todas as áreas de trabalho e todos os monitores."))
+        self.papel = None
+        return self._rolar(g)
+
+    def _aba_teclado(self):
+        g = self._grade()
+        self._secao(g, _("Teclado"))
+        self._aviso(g, _("ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela "
+                         "de login: troque na aba 🌐 Idioma e região."))
+        self.sw_numlock = self._chave(g, _("Num Lock ligado ao entrar"),
+                                      _("O XFCE lembra a última posição da tecla: se você "
+                                        "desligar, ele entra desligado da próxima vez."))
+        self.esc_repeticao = self._escala(g, _("Velocidade de repetição"), 10, 60, 1, "/s",
+                                          _("Quantas vezes por segundo a tecla segurada se repete."))
+        self.esc_atraso = self._escala(g, _("Espera antes de repetir"), 150, 1000, 10, " ms")
+        self._secao(g, _("Touchpad"))
+        self.sw_toque = self._chave(g, _("Toque para clicar"))
+        self.sw_natural = self._chave(g, _("Rolagem natural"),
+                                      _("O conteúdo acompanha os dedos, como no celular."))
+        self.sw_digitando = self._chave(g, _("Desligar enquanto digita"),
+                                        _("Evita clique sem querer com a palma da mão."))
+        self.esc_velocidade = self._escala(g, _("Velocidade do ponteiro"), -10, 10, 1, "",
+                                           _("0 é o padrão."))
+        self._secao(g, _("Mouse"))
+        self.sw_natural_mouse = self._chave(g, _("Rolagem natural"))
+        self.esc_velocidade_mouse = self._escala(g, _("Velocidade do ponteiro"), -10, 10, 1, "",
+                                                 _("0 é o padrão."))
+        return self._rolar(g)
+
+    def _aba_areas(self):
+        g = self._grade()
+        self.esc_areas = self._escala(g, _("Quantidade de áreas"), 1, 12, 1)
+        self.sw_areas_volta = self._chave(g, _("Dar a volta"),
+                                          _("Depois da última área vem a primeira."))
+        self.sw_areas_rolar = self._chave(g, _("Rolar na área de trabalho troca de área"),
+                                          _("A roda do mouse sobre o papel de parede passa de "
+                                            "uma área para outra."))
+        if sessao_wayland():
+            self.sw_areas_volta.set_sensitive(False)
+            self.sw_areas_rolar.set_sensitive(False)
+        return self._rolar(g)
+
+    def _papel_na_lista(self):
+        """Mostra na lista o papel em uso; se ele não estiver nela, entra no começo."""
+        if not self.papel:
+            return
+        real = os.path.realpath(self.papel)
+        anterior = getattr(self, "_mostrando", False)
+        self._mostrando = True  # mexer na lista muda a seleção: não pode trocar o papel
+        if real not in [c for c, _n in self.op_papel]:
+            self.op_papel.insert(0, (real, nome_papel(real)))
+            self.dd_papel.get_model().splice(0, 0, [nome_papel(real)])
+        self.dd_papel.set_selected([c for c, _n in self.op_papel].index(real))
+        self._mostrando = anterior
+
+    def _ao_escolher_lista(self, *_args):
+        if getattr(self, "_mostrando", False) or not self.op_papel:
+            return
+        i = self.dd_papel.get_selected()
+        if 0 <= i < len(self.op_papel):
+            self.papel = self.op_papel[i][0]
+            self.l_papel.set_text(os.path.basename(self.papel))
+
+    def ao_escolher_papel(self, *_args):
+        dialogo = Gtk.FileDialog(title=_("Escolha o papel de parede"))
+        filtro = Gtk.FileFilter()
+        filtro.set_name(_("Imagens"))
+        for ext in PAPEL_EXT:
+            filtro.add_pattern("*" + ext)
+            filtro.add_pattern("*" + ext.upper())
+        filtros = Gio.ListStore.new(Gtk.FileFilter)
+        filtros.append(filtro)
+        dialogo.set_filters(filtros)
+        pasta = os.path.dirname(self.papel) if self.papel else os.path.dirname(PAPEL_VOIDBR)
+        if os.path.isdir(pasta):
+            dialogo.set_initial_folder(Gio.File.new_for_path(pasta))
+
+        def fim(d, res):
+            try:
+                f = d.open_finish(res)
+            except GLib.Error:
+                return
+            if f and f.get_path():
+                self.papel = f.get_path()
+                self.l_papel.set_text(os.path.basename(self.papel))
+                self._papel_na_lista()
+
+        dialogo.open(self, None, fim)
+
+    def _mostrar_extras(self, v):
+        self._mostrando = True
+        for dd, ops, k in ((self.dd_gtk, self.op_gtk, "gtk_tema"),
+                           (self.dd_icones, self.op_icones, "icones"),
+                           (self.dd_cursor, self.op_cursor, "cursor")):
+            if v.get(k) and v[k] not in ops:  # tema que não achamos: entra, para não trocar
+                ops.append(v[k])
+                dd.get_model().append(v[k])
+            if v.get(k) in ops:
+                dd.set_selected(ops.index(v[k]))
+        if v.get("fonte"):
+            self.bt_fonte.set_font_desc(Pango.FontDescription.from_string(v["fonte"]))
+        self.sw_foco.set_active(v["foco_mouse"])
+        self.sw_levantar.set_active(v["levantar"])
+        self.sw_encaixar.set_active(v["encaixar"])
+        for i, (tam, esc) in enumerate(self.w_painel):
+            if v.get(f"painel{i}_tamanho") is not None:
+                tam.set_value(v[f"painel{i}_tamanho"])
+                esc.set_selected([c for c, _t in ESCONDER].index(v[f"painel{i}_esconder"])
+                                 if v[f"painel{i}_esconder"] in (0, 1, 2) else 0)
+            tam.set_sensitive(i < len(ids_paineis()))
+            esc.set_sensitive(i < len(ids_paineis()))
+        self.sw_numlock.set_active(v["numlock"])
+        self.esc_repeticao.set_value(v["repeticao"])
+        self.esc_atraso.set_value(v["atraso"])
+        self.sw_toque.set_active(v["toque"])
+        self.sw_natural.set_active(v["natural"])
+        self.sw_digitando.set_active(v["digitando"])
+        self.esc_velocidade.set_value(round(v["velocidade"] * 10))
+        self.sw_natural_mouse.set_active(v["natural_mouse"])
+        self.esc_velocidade_mouse.set_value(round(v["velocidade_mouse"] * 10))
+        self.esc_areas.set_value(v["areas_num"])
+        self.sw_areas_volta.set_active(v["areas_volta"])
+        self.sw_areas_rolar.set_active(v["areas_rolar"])
+        self._mostrando = False
+        if v.get("papel"):
+            self.papel = v["papel"]
+            self.l_papel.set_text(os.path.basename(self.papel))
+            self._papel_na_lista()
+
+    def _coletar_extras(self):
+        def escolhido(dd, ops):
+            i = dd.get_selected()
+            return ops[i] if 0 <= i < len(ops) else None
+        desc = self.bt_fonte.get_font_desc()
+        v = {"gtk_tema": escolhido(self.dd_gtk, self.op_gtk),
+             "icones": escolhido(self.dd_icones, self.op_icones),
+             "cursor": escolhido(self.dd_cursor, self.op_cursor),
+             "fonte": desc.to_string() if desc else None,
+             "foco_mouse": self.sw_foco.get_active(),
+             "levantar": self.sw_levantar.get_active(),
+             "encaixar": self.sw_encaixar.get_active(),
+             "numlock": self.sw_numlock.get_active(),
+             "repeticao": int(self.esc_repeticao.get_value()),
+             "atraso": int(self.esc_atraso.get_value()),
+             "toque": self.sw_toque.get_active(),
+             "natural": self.sw_natural.get_active(),
+             "digitando": self.sw_digitando.get_active(),
+             "velocidade": round(self.esc_velocidade.get_value() / 10, 1),
+             "natural_mouse": self.sw_natural_mouse.get_active(),
+             "velocidade_mouse": round(self.esc_velocidade_mouse.get_value() / 10, 1),
+             "areas_num": int(self.esc_areas.get_value()),
+             "areas_volta": self.sw_areas_volta.get_active(),
+             "areas_rolar": self.sw_areas_rolar.get_active(),
+             "papel": self.papel}
+        for i, (tam, esc) in enumerate(self.w_painel):
+            if tam.get_sensitive():
+                v[f"painel{i}_tamanho"] = int(tam.get_value())
+                v[f"painel{i}_esconder"] = ESCONDER[esc.get_selected()][0]
+        return v
 
     def _aba_tela(self):
         g = self._grade()
@@ -1621,6 +2300,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
     def carregar_valores(self):
         self.modo_pendente = None
         self._mostrar(self._valores_atuais())
+        self.extras_antes = extras_atuais()
+        self._mostrar_extras(self.extras_antes)
         self.status(self._resumo_compositor())
 
     def _resumo_compositor(self):
@@ -1641,8 +2322,22 @@ class JanelaTweaks(Gtk.ApplicationWindow):
 
     def ao_clicar_padrao(self, botao):
         self._mostrar(PADRAO)
+        self._mostrar_extras(extras_voidbr())
         self.modo_pendente = "voidbr"
         self.status(_("↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."))
+
+    def ao_clicar_padrao_xfce(self, botao):
+        """Padrão XFCE: sem Visual Mac, sem transparências nem efeitos do picom, o
+        compositor do xfwm4 e o tema Default dele; a escala da tela fica como está."""
+        v = dict(PADRAO, modo="xfwm4", raio=0, blur=0, sombras=True, fade=False,
+                 janela_foco=100, janela_fundo=100, painel=100, menus=100, whisker=100,
+                 terminal=100, tiling=False, tema="Default", mac=False,
+                 escala=int(self.esc_escala.get_value()))
+        self._mostrar(v)
+        self._mostrar_extras(dict(self.extras_antes, **extras_xfce()))
+        self.modo_pendente = "padrao"
+        self.status(_("🔵 Valores padrão do XFCE carregados (painéis e papel de parede ficam "
+                      "como estão). Clique em ✅ Aplicar."))
 
     def ao_mudar_modo(self, texto):
         # botões "👤 Usuário" e "🗂️ Perfis": a configuração pode ter mudado
@@ -1670,8 +2365,11 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         if pendente is not None and pendente():
             self.aba_login.aplicar()
         v = self._coletar()
+        v["extras"] = self._coletar_extras()
+        v["extras_antes"] = dict(getattr(self, "extras_antes", {}))
         self.botao_aplicar.set_sensitive(False)
         self.botao_padrao.set_sensitive(False)
+        self.botao_xfce.set_sensitive(False)
         self.status(_("⏳ Aplicando…"))
         threading.Thread(target=self._aplicar, args=(v,), daemon=True).start()
 
@@ -1758,12 +2456,17 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             except (OSError, subprocess.TimeoutExpired) as e:
                 erros.append(f"voidbr-picom: {e}")
 
+        erros += extras_gravar(v["extras"], v["extras_antes"], v["mac"])
+
         GLib.idle_add(self._ao_concluir, erros)
 
     def _ao_concluir(self, erros):
         self.botao_aplicar.set_sensitive(True)
         self.botao_padrao.set_sensitive(True)
+        self.botao_xfce.set_sensitive(True)
         self._mostrar(self._valores_atuais())
+        self.extras_antes = extras_atuais()
+        self._mostrar_extras(self.extras_antes)
         if erros:
             self.status("❌ " + " | ".join(erros))
         else:
@@ -1904,9 +2607,10 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         sobre.set_modal(True)
         sobre.set_program_name("VoidBR XFCE Tweaks")
         sobre.set_version(VERSAO)
-        sobre.set_comments(_("Ajustes visuais do VoidBR XFCE:\n"
-                           "picom, transparências, cortile, tema da moldura\n"
-                           "Visual Mac (X11 e Wayland), escala, idioma e região."))
+        sobre.set_comments(_("Ajustes do VoidBR XFCE:\n"
+                             "picom, transparências, cortile, janelas, aparência,\n"
+                             "painel, papel de parede, teclado, áreas de trabalho,\n"
+                             "Visual Mac (X11 e Wayland), escala, idioma e região."))
         sobre.set_authors(["Vilmar Catafesta <vcatafesta@gmail.com>"])
         sobre.set_copyright("© 2026 Vilmar Catafesta")
         sobre.set_website("https://voidbr.org")

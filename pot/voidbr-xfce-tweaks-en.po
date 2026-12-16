@@ -4,8 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: voidbr-xfce-tweaks\n"
-"POT-Creation-Date: 2026-12-12 06:45-0400\n"
-"PO-Revision-Date: 2026-12-12 06:45-0400\n"
+"POT-Creation-Date: 2026-12-16 07:09-0400\n"
+"PO-Revision-Date: 2026-12-16 07:09-0400\n"
 "Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
 "Language-Team: en <https://github.com/chililinux/chili-tradutor-go>\n"
 "Language: en\n"
@@ -14,250 +14,286 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: usr/bin/voidbr-xfce-tweaks:153
+#: usr/local/bin/voidbr-xfce-tweaks:177
 msgid "☀️ Claro"
 msgstr "☀️ Light"
 
-#: usr/bin/voidbr-xfce-tweaks:154
+#: usr/local/bin/voidbr-xfce-tweaks:178
 msgid "🌙 Escuro"
 msgstr "🌙 Dark"
 
-#: usr/bin/voidbr-xfce-tweaks:158
+#: usr/local/bin/voidbr-xfce-tweaks:182
 msgid "🔵 Padrão (azul do Mac)"
 msgstr "🔵 Default (Mac blue)"
 
-#: usr/bin/voidbr-xfce-tweaks:159
+#: usr/local/bin/voidbr-xfce-tweaks:183
 msgid "🩵 Azul"
 msgstr "🩵 Blue"
 
-#: usr/bin/voidbr-xfce-tweaks:160
+#: usr/local/bin/voidbr-xfce-tweaks:184
 msgid "🟣 Roxo"
 msgstr "🟣 Purple"
 
-#: usr/bin/voidbr-xfce-tweaks:161
+#: usr/local/bin/voidbr-xfce-tweaks:185
 msgid "🩷 Rosa"
 msgstr "🩷 Pink"
 
-#: usr/bin/voidbr-xfce-tweaks:162
+#: usr/local/bin/voidbr-xfce-tweaks:186
 msgid "🔴 Vermelho"
 msgstr "🔴 Red"
 
-#: usr/bin/voidbr-xfce-tweaks:163
+#: usr/local/bin/voidbr-xfce-tweaks:187
 msgid "🟠 Laranja"
 msgstr "🟠 Orange"
 
-#: usr/bin/voidbr-xfce-tweaks:164
+#: usr/local/bin/voidbr-xfce-tweaks:188
 msgid "🟡 Amarelo"
 msgstr "🟡 Yellow"
 
-#: usr/bin/voidbr-xfce-tweaks:165
+#: usr/local/bin/voidbr-xfce-tweaks:189
 msgid "🟢 Verde"
 msgstr "🟢 Green"
 
-#: usr/bin/voidbr-xfce-tweaks:166
+#: usr/local/bin/voidbr-xfce-tweaks:190
 msgid "⚪ Cinza"
 msgstr "⚪ Grey"
 
-#: usr/bin/voidbr-xfce-tweaks:183
+#: usr/local/bin/voidbr-xfce-tweaks:207
 msgid "🤖 Automático (picom se houver aceleração 3D)"
 msgstr "🤖 Automatic (picom if there is 3D acceleration)"
 
-#: usr/bin/voidbr-xfce-tweaks:184
+#: usr/local/bin/voidbr-xfce-tweaks:208
 msgid "✨ Picom sempre (blur, cantos, sombras)"
 msgstr "✨ Always picom (blur, corners, shadows)"
 
-#: usr/bin/voidbr-xfce-tweaks:185
+#: usr/local/bin/voidbr-xfce-tweaks:209
 msgid "🪟 Compositor do xfwm4 (leve, sem blur)"
 msgstr "🪟 xfwm4 compositor (light, no blur)"
 
-#: usr/bin/voidbr-xfce-tweaks:186
+#: usr/local/bin/voidbr-xfce-tweaks:210
 msgid "⛔ Nenhum compositor"
 msgstr "⛔ No compositor"
 
-#: usr/bin/voidbr-xfce-tweaks:190
+#: usr/local/bin/voidbr-xfce-tweaks:214
 msgid "Mestre à esquerda (novas à direita, como no Hyprland)"
 msgstr "Master on the left (new ones on the right, like Hyprland)"
 
-#: usr/bin/voidbr-xfce-tweaks:191
+#: usr/local/bin/voidbr-xfce-tweaks:215
 msgid "Mestre à direita"
 msgstr "Master on the right"
 
-#: usr/bin/voidbr-xfce-tweaks:192
+#: usr/local/bin/voidbr-xfce-tweaks:216
 msgid "Mestre em cima"
 msgstr "Master on top"
 
-#: usr/bin/voidbr-xfce-tweaks:193
+#: usr/local/bin/voidbr-xfce-tweaks:217
 msgid "Mestre embaixo"
 msgstr "Master at the bottom"
 
-#: usr/bin/voidbr-xfce-tweaks:194
+#: usr/local/bin/voidbr-xfce-tweaks:218
 msgid "Maximizado"
 msgstr "Maximized"
 
-#: usr/bin/voidbr-xfce-tweaks:1063
+#: usr/local/bin/voidbr-xfce-tweaks:885
+msgid "Nunca"
+msgstr "Never"
+
+#: usr/local/bin/voidbr-xfce-tweaks:885
+msgid "Quando uma janela encostar"
+msgstr "When a window touches it"
+
+#: usr/local/bin/voidbr-xfce-tweaks:885
+msgid "Sempre"
+msgstr "Always"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1517
 #, python-format
 msgid "layout Mac não encontrado em %s"
 msgstr "Mac layout not found in %s"
 
-#: usr/bin/voidbr-xfce-tweaks:1122
+#: usr/local/bin/voidbr-xfce-tweaks:1576
 #, python-format
 msgid "tema %s não instalado (pacote voidbr-mac-themes)"
 msgstr "theme %s not installed (voidbr-mac-themes package)"
 
-#: usr/bin/voidbr-xfce-tweaks:1231
+#: usr/local/bin/voidbr-xfce-tweaks:1685
 msgid "Diminuir a fonte (Ctrl -)"
 msgstr "Smaller font (Ctrl -)"
 
-#: usr/bin/voidbr-xfce-tweaks:1232
+#: usr/local/bin/voidbr-xfce-tweaks:1686
 msgid "Tamanho normal (Ctrl 0)"
 msgstr "Normal size (Ctrl 0)"
 
-#: usr/bin/voidbr-xfce-tweaks:1233
+#: usr/local/bin/voidbr-xfce-tweaks:1687
 msgid "Aumentar a fonte (Ctrl +)"
 msgstr "Larger font (Ctrl +)"
 
-#: usr/bin/voidbr-xfce-tweaks:1241
+#: usr/local/bin/voidbr-xfce-tweaks:1695
 msgid "🔤 Aparência (fonte)…"
 msgstr "🔤 Appearance (font)…"
 
-#: usr/bin/voidbr-xfce-tweaks:1242
+#: usr/local/bin/voidbr-xfce-tweaks:1696
 msgid "ℹ️ Sobre / Créditos"
 msgstr "ℹ️ About / Credits"
 
-#: usr/bin/voidbr-xfce-tweaks:1275
-msgid "Efeitos, transparências, mosaico, moldura, escala, Visual Mac, idioma e região"
-msgstr "Effects, transparency, tiling, window frame, scale, Mac look, language and region"
+#: usr/local/bin/voidbr-xfce-tweaks:1729
+msgid "Efeitos, transparências, mosaico, janelas, aparência, painel, papel de parede, teclado, áreas de trabalho, escala, Visual Mac, idioma e região"
+msgstr "Effects, transparency, tiling, windows, appearance, panel, wallpaper, keyboard, workspaces, scale, Mac look, language and region"
 
-#: usr/bin/voidbr-xfce-tweaks:1282
+#: usr/local/bin/voidbr-xfce-tweaks:1737
 msgid "✨ Efeitos"
 msgstr "✨ Effects"
 
-#: usr/bin/voidbr-xfce-tweaks:1283
+#: usr/local/bin/voidbr-xfce-tweaks:1738
 msgid "💧 Transparência"
 msgstr "💧 Transparency"
 
-#: usr/bin/voidbr-xfce-tweaks:1284
+#: usr/local/bin/voidbr-xfce-tweaks:1739
 msgid "🧩 Mosaico"
 msgstr "🧩 Tiling"
 
-#: usr/bin/voidbr-xfce-tweaks:1285
-msgid "🪟 Moldura"
-msgstr "🪟 Window frame"
+#: usr/local/bin/voidbr-xfce-tweaks:1740
+msgid "🪟 Janelas"
+msgstr "🪟 Windows"
 
-#: usr/bin/voidbr-xfce-tweaks:1286
+#: usr/local/bin/voidbr-xfce-tweaks:1741
+msgid "🎨 Aparência"
+msgstr "🎨 Appearance"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1742
+msgid "🧱 Painel"
+msgstr "🧱 Panel"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1743
+msgid "🖼️ Papel de parede"
+msgstr "🖼️ Wallpaper"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1744
+msgid "⌨️ Teclado, mouse e touchpad"
+msgstr "⌨️ Keyboard, mouse and touchpad"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1745
+msgid "🗂️ Áreas de trabalho"
+msgstr "🗂️ Workspaces"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1746
 msgid "🖥️ Tela"
 msgstr "🖥️ Screen"
 
-#: usr/bin/voidbr-xfce-tweaks:1287
+#: usr/local/bin/voidbr-xfce-tweaks:1748
 msgid "🍎 Visual Mac"
 msgstr "🍎 Mac look"
 
-#: usr/bin/voidbr-xfce-tweaks:1296 usr/bin/voidbr-xfce-tweaks:1301
+#: usr/local/bin/voidbr-xfce-tweaks:1764 usr/local/bin/voidbr-xfce-tweaks:1769
 msgid "🌐 Idioma e região"
 msgstr "🌐 Language and region"
 
-#: usr/bin/voidbr-xfce-tweaks:1301 usr/bin/voidbr-xfce-tweaks:1319
+#: usr/local/bin/voidbr-xfce-tweaks:1769 usr/local/bin/voidbr-xfce-tweaks:1787
 #, python-format
 msgid "aba %s desligada: %s"
 msgstr "tab %s turned off: %s"
 
-#: usr/bin/voidbr-xfce-tweaks:1313 usr/bin/voidbr-xfce-tweaks:1319
+#: usr/local/bin/voidbr-xfce-tweaks:1781 usr/local/bin/voidbr-xfce-tweaks:1787
 msgid "🔐 Tela de login"
 msgstr "🔐 Login screen"
 
-#: usr/bin/voidbr-xfce-tweaks:1333
+#: usr/local/bin/voidbr-xfce-tweaks:1801
+msgid "🔵 Padrão XFCE"
+msgstr "🔵 XFCE default"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1804
 msgid "↩️ Padrão VoidBR"
 msgstr "↩️ VoidBR default"
 
-#: usr/bin/voidbr-xfce-tweaks:1336
+#: usr/local/bin/voidbr-xfce-tweaks:1807
 msgid "✅ Aplicar"
 msgstr "✅ Apply"
 
-#: usr/bin/voidbr-xfce-tweaks:1401
+#: usr/local/bin/voidbr-xfce-tweaks:1882
 msgid "Compositor"
 msgstr "Compositor"
 
-#: usr/bin/voidbr-xfce-tweaks:1402
+#: usr/local/bin/voidbr-xfce-tweaks:1883
 msgid "Automático: usa o picom quando há aceleração 3D (máquina real ou VM com virgl) e o xfwm4 quando não há."
 msgstr "Automatic: uses picom when there is 3D acceleration (real machine or VM with virgl) and xfwm4 when there isn't."
 
-#: usr/bin/voidbr-xfce-tweaks:1404
+#: usr/local/bin/voidbr-xfce-tweaks:1885
 msgid "Desfoque (blur)"
 msgstr "Blur"
 
-#: usr/bin/voidbr-xfce-tweaks:1405
+#: usr/local/bin/voidbr-xfce-tweaks:1886
 msgid "0 desliga o desfoque."
 msgstr "0 turns blur off."
 
-#: usr/bin/voidbr-xfce-tweaks:1406
+#: usr/local/bin/voidbr-xfce-tweaks:1887
 msgid "Cantos arredondados"
 msgstr "Rounded corners"
 
-#: usr/bin/voidbr-xfce-tweaks:1407
+#: usr/local/bin/voidbr-xfce-tweaks:1888
 msgid "Sombras"
 msgstr "Shadows"
 
-#: usr/bin/voidbr-xfce-tweaks:1408
+#: usr/local/bin/voidbr-xfce-tweaks:1889
 msgid "Animação ao abrir/fechar"
 msgstr "Open/close animation"
 
-#: usr/bin/voidbr-xfce-tweaks:1413
+#: usr/local/bin/voidbr-xfce-tweaks:1894
 msgid "Janela em foco"
 msgstr "Focused window"
 
-#: usr/bin/voidbr-xfce-tweaks:1414
+#: usr/local/bin/voidbr-xfce-tweaks:1895
 msgid "100 % = opaca. Navegadores, vídeo, GIMP/Inkscape, terminal e tela cheia ficam sempre opacos."
 msgstr "100 % = opaque. Browsers, video, GIMP/Inkscape, terminal and fullscreen always stay opaque."
 
-#: usr/bin/voidbr-xfce-tweaks:1416
+#: usr/local/bin/voidbr-xfce-tweaks:1897
 msgid "Janelas de fundo"
 msgstr "Background windows"
 
-#: usr/bin/voidbr-xfce-tweaks:1417
+#: usr/local/bin/voidbr-xfce-tweaks:1898
 msgid "Painel"
 msgstr "Panel"
 
-#: usr/bin/voidbr-xfce-tweaks:1418
+#: usr/local/bin/voidbr-xfce-tweaks:1899
 msgid "Menus e dicas"
 msgstr "Menus and tooltips"
 
-#: usr/bin/voidbr-xfce-tweaks:1419
+#: usr/local/bin/voidbr-xfce-tweaks:1900
 msgid "Vale para menus abertos depois de aplicar."
 msgstr "Applies to menus opened after applying."
 
-#: usr/bin/voidbr-xfce-tweaks:1420
+#: usr/local/bin/voidbr-xfce-tweaks:1901
 msgid "Menu Whisker"
 msgstr "Whisker menu"
 
-#: usr/bin/voidbr-xfce-tweaks:1421
+#: usr/local/bin/voidbr-xfce-tweaks:1902
 msgid "Terminal"
 msgstr "Terminal"
 
-#: usr/bin/voidbr-xfce-tweaks:1422
+#: usr/local/bin/voidbr-xfce-tweaks:1903
 msgid "O texto do terminal continua nítido."
 msgstr "The terminal text stays sharp."
 
-#: usr/bin/voidbr-xfce-tweaks:1427
+#: usr/local/bin/voidbr-xfce-tweaks:1908
 msgid "Mosaico (cortile)"
 msgstr "Tiling (cortile)"
 
-#: usr/bin/voidbr-xfce-tweaks:1428
+#: usr/local/bin/voidbr-xfce-tweaks:1909
 msgid "Vem desligado de fábrica. Ao ligar aqui, vale agora e nos próximos logins. Pelo terminal: voidbr-tiling on (liga), voidbr-tiling off (desliga) e voidbr-tiling status (mostra o estado)."
 msgstr "Off by default. Turning it on here applies now and at the next logins. From the terminal: voidbr-tiling on (turns on), voidbr-tiling off (turns off) and voidbr-tiling status (shows the state)."
 
-#: usr/bin/voidbr-xfce-tweaks:1432
+#: usr/local/bin/voidbr-xfce-tweaks:1913
 msgid "Layout inicial"
 msgstr "Initial layout"
 
-#: usr/bin/voidbr-xfce-tweaks:1433
+#: usr/local/bin/voidbr-xfce-tweaks:1914
 msgid "Ao trocar, todas as áreas de trabalho passam a usar o novo layout. Maximizar uma janela (ou Ctrl+Shift+Espaço) empilha a área toda; Ctrl+Shift+← volta ao lado a lado."
 msgstr "When changed, all workspaces switch to the new layout. Maximizing a window (or Ctrl+Shift+Space) stacks the whole workspace; Ctrl+Shift+← goes back to side by side."
 
-#: usr/bin/voidbr-xfce-tweaks:1436
+#: usr/local/bin/voidbr-xfce-tweaks:1917
 msgid "Espaço entre janelas"
 msgstr "Gap between windows"
 
-#: usr/bin/voidbr-xfce-tweaks:1440
+#: usr/local/bin/voidbr-xfce-tweaks:1921
 msgid ""
 "<b>Atalhos do cortile</b> (só com o mosaico ligado)\n"
 "Ctrl+Shift+T  liga/desliga   •   Ctrl+Shift+setas  muda o layout\n"
@@ -267,122 +303,310 @@ msgstr ""
 "Ctrl+Shift+T  on/off   •   Ctrl+Shift+arrows  change the layout\n"
 "Ctrl+Shift+PgUp/PgDn  cycle layouts   •   Ctrl+Shift+BackSpace  reset proportions"
 
-#: usr/bin/voidbr-xfce-tweaks:1450
+#: usr/local/bin/voidbr-xfce-tweaks:1949
 msgid "Tema do xfwm4"
 msgstr "xfwm4 theme"
 
-#: usr/bin/voidbr-xfce-tweaks:1450
+#: usr/local/bin/voidbr-xfce-tweaks:1949
 msgid "(nenhum tema encontrado)"
 msgstr "(no theme found)"
 
-#: usr/bin/voidbr-xfce-tweaks:1451
+#: usr/local/bin/voidbr-xfce-tweaks:1950
 msgid "Moldura e barra de título das janelas. Muda na hora, sem reiniciar a sessão. Com o Visual Mac ligado, a moldura é a dele."
 msgstr "Window frame and title bar. Changes right away, without restarting the session. With the Mac look on, its frame is used."
 
-#: usr/bin/voidbr-xfce-tweaks:1458
+#: usr/local/bin/voidbr-xfce-tweaks:1953
+msgid "Foco"
+msgstr "Focus"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1954
+msgid "Foco segue o mouse"
+msgstr "Focus follows the mouse"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1955
+msgid "A janela sob o mouse recebe o teclado, sem precisar clicar."
+msgstr "The window under the mouse gets the keyboard, without clicking."
+
+#: usr/local/bin/voidbr-xfce-tweaks:1956
+msgid "Levantar a janela em foco"
+msgstr "Raise the focused window"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1957
+msgid "A janela que recebe o foco vem para a frente."
+msgstr "The window that gets focus comes to the front."
+
+#: usr/local/bin/voidbr-xfce-tweaks:1958
+msgid "Posição"
+msgstr "Position"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1959
+msgid "Encaixar nas bordas"
+msgstr "Snap to the edges"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1960
+msgid "Arrastar a janela até a borda ocupa meia tela; até o topo, maximiza."
+msgstr "Dragging the window to the side fills half the screen; to the top, it maximizes."
+
+#: usr/local/bin/voidbr-xfce-tweaks:1969
+msgid "Tema dos apps (GTK)"
+msgstr "App theme (GTK)"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1970
+msgid "Com o Visual Mac ligado, o tema dos apps é o dele."
+msgstr "With the Mac look on, the app theme is its own."
+
+#: usr/local/bin/voidbr-xfce-tweaks:1971
+msgid "Ícones"
+msgstr "Icons"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1972
+msgid "Cursor"
+msgstr "Cursor"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1973
+msgid "Fonte da interface"
+msgstr "Interface font"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1983
+msgid "Barra (1º painel)"
+msgstr "Bar (1st panel)"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1983
+msgid "Dock (2º painel)"
+msgstr "Dock (2nd panel)"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1985
+msgid "Tamanho"
+msgstr "Size"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1986
+msgid "Esconder automaticamente"
+msgstr "Hide automatically"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1988
+msgid "A transparência dos painéis fica na aba 💧 Transparência. Com o Visual Mac, a barra é a do topo e a dock é a de baixo."
+msgstr "Panel transparency is in the 💧 Transparency tab. With the Mac look, the bar is the top one and the dock is the bottom one."
+
+#: usr/local/bin/voidbr-xfce-tweaks:1995
+msgid "Imagem"
+msgstr "Image"
+
+#: usr/local/bin/voidbr-xfce-tweaks:1996
+msgid "Imagens do VoidBR, do XFCE e de ~/.local/share/backgrounds."
+msgstr "Images from VoidBR, from XFCE and from ~/.local/share/backgrounds."
+
+#: usr/local/bin/voidbr-xfce-tweaks:1998
+msgid "Escolhida"
+msgstr "Selected"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2001
+msgid "🖼️ Escolher…"
+msgstr "🖼️ Choose…"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2005
+msgid "Vale para todas as áreas de trabalho e todos os monitores."
+msgstr "Applies to all workspaces and all monitors."
+
+#: usr/local/bin/voidbr-xfce-tweaks:2011
+msgid "Teclado"
+msgstr "Keyboard"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2012
+msgid "ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela de login: troque na aba 🌐 Idioma e região."
+msgstr "ℹ️ The keyboard layout is the system one, the same as the terminal and the login screen: change it in the 🌐 Language and region tab."
+
+#: usr/local/bin/voidbr-xfce-tweaks:2014
+msgid "Num Lock ligado ao entrar"
+msgstr "Num Lock on at login"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2015
+msgid "O XFCE lembra a última posição da tecla: se você desligar, ele entra desligado da próxima vez."
+msgstr "XFCE remembers the last state of the key: if you turn it off, it starts off next time."
+
+#: usr/local/bin/voidbr-xfce-tweaks:2017
+msgid "Velocidade de repetição"
+msgstr "Repeat rate"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2018
+msgid "Quantas vezes por segundo a tecla segurada se repete."
+msgstr "How many times per second a held key repeats."
+
+#: usr/local/bin/voidbr-xfce-tweaks:2019
+msgid "Espera antes de repetir"
+msgstr "Delay before repeating"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2020
+msgid "Touchpad"
+msgstr "Touchpad"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2021
+msgid "Toque para clicar"
+msgstr "Tap to click"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2022 usr/local/bin/voidbr-xfce-tweaks:2029
+msgid "Rolagem natural"
+msgstr "Natural scrolling"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2023
+msgid "O conteúdo acompanha os dedos, como no celular."
+msgstr "The content follows your fingers, like on a phone."
+
+#: usr/local/bin/voidbr-xfce-tweaks:2024
+msgid "Desligar enquanto digita"
+msgstr "Disable while typing"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2025
+msgid "Evita clique sem querer com a palma da mão."
+msgstr "Avoids accidental clicks with the palm of your hand."
+
+#: usr/local/bin/voidbr-xfce-tweaks:2026 usr/local/bin/voidbr-xfce-tweaks:2030
+msgid "Velocidade do ponteiro"
+msgstr "Pointer speed"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2027 usr/local/bin/voidbr-xfce-tweaks:2031
+msgid "0 é o padrão."
+msgstr "0 is the default."
+
+#: usr/local/bin/voidbr-xfce-tweaks:2028
+msgid "Mouse"
+msgstr "Mouse"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2036
+msgid "Quantidade de áreas"
+msgstr "Number of workspaces"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2037
+msgid "Dar a volta"
+msgstr "Wrap around"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2038
+msgid "Depois da última área vem a primeira."
+msgstr "After the last workspace comes the first."
+
+#: usr/local/bin/voidbr-xfce-tweaks:2039
+msgid "Rolar na área de trabalho troca de área"
+msgstr "Scrolling on the desktop switches workspace"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2040
+msgid "A roda do mouse sobre o papel de parede passa de uma área para outra."
+msgstr "The mouse wheel over the wallpaper moves from one workspace to another."
+
+#: usr/local/bin/voidbr-xfce-tweaks:2069
+msgid "Escolha o papel de parede"
+msgstr "Choose the wallpaper"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2071
+msgid "Imagens"
+msgstr "Images"
+
+#: usr/local/bin/voidbr-xfce-tweaks:2167
 msgid "Escala da interface"
 msgstr "Interface scale"
 
-#: usr/bin/voidbr-xfce-tweaks:1459
+#: usr/local/bin/voidbr-xfce-tweaks:2168
 msgid "Aumenta tudo na tela: janelas, painel, textos e ícones (útil em telas de alta resolução). Vale para todas as telas. No X11, fora de 100 % e 200 % a imagem pode ficar um pouco borrada."
 msgstr "Enlarges everything on screen: windows, panel, text and icons (useful on high-resolution screens). Applies to all screens. On X11, values other than 100 % and 200 % may look slightly blurry."
 
-#: usr/bin/voidbr-xfce-tweaks:1467
+#: usr/local/bin/voidbr-xfce-tweaks:2176
 msgid "Visual Mac"
 msgstr "Mac look"
 
-#: usr/bin/voidbr-xfce-tweaks:1468
+#: usr/local/bin/voidbr-xfce-tweaks:2177
 msgid "Tema estilo macOS (claro ou escuro), botões semáforo à esquerda e cantos arredondados, no X11 e no Wayland. Desligar volta ao visual de antes."
 msgstr "macOS-style theme (light or dark), traffic-light buttons on the left and rounded corners, on X11 and Wayland. Turning it off restores the previous look."
 
-#: usr/bin/voidbr-xfce-tweaks:1471 usr/bin/voidbr-xfce-tweaks:1779
+#: usr/local/bin/voidbr-xfce-tweaks:2180 usr/local/bin/voidbr-xfce-tweaks:2529
 msgid "Aparência"
 msgstr "Appearance"
 
-#: usr/bin/voidbr-xfce-tweaks:1472
+#: usr/local/bin/voidbr-xfce-tweaks:2181
 msgid "Cor de destaque"
 msgstr "Accent color"
 
-#: usr/bin/voidbr-xfce-tweaks:1473
+#: usr/local/bin/voidbr-xfce-tweaks:2182
 msgid "Seleções, botões principais e chaves ligadas."
 msgstr "Selections, main buttons and switches that are on."
 
-#: usr/bin/voidbr-xfce-tweaks:1474
+#: usr/local/bin/voidbr-xfce-tweaks:2183
 msgid "Barra no topo + dock"
 msgstr "Top bar + dock"
 
-#: usr/bin/voidbr-xfce-tweaks:1475
+#: usr/local/bin/voidbr-xfce-tweaks:2184
 msgid "Troca os painéis pelo layout do Mac: barra fina no topo e dock centralizada embaixo, com Downloads e Lixeira. Seus painéis ficam guardados e voltam ao desligar."
 msgstr "Replaces the panels with the Mac layout: thin bar at the top and a centered dock at the bottom, with Downloads and Trash. Your panels are kept and come back when you turn it off."
 
-#: usr/bin/voidbr-xfce-tweaks:1483
+#: usr/local/bin/voidbr-xfce-tweaks:2192
 msgid "⚠️ <b>Temas não instalados.</b> Instale o pacote <b>voidbr-mac-themes</b> para usar o Visual Mac."
 msgstr "⚠️ <b>Themes not installed.</b> Install the <b>voidbr-mac-themes</b> package to use the Mac look."
 
-#: usr/bin/voidbr-xfce-tweaks:1597
+#: usr/local/bin/voidbr-xfce-tweaks:2309
 msgid "🌊 Sessão Wayland (labwc): cantos, sombras e moldura vão para o labwc; desfoque, transparência de janelas e mosaico são só do X11."
 msgstr "🌊 Wayland session (labwc): corners, shadows and frame go to labwc; blur, window transparency and tiling are X11 only."
 
-#: usr/bin/voidbr-xfce-tweaks:1602
+#: usr/local/bin/voidbr-xfce-tweaks:2314
 msgid "✨ picom rodando"
 msgstr "✨ picom running"
 
-#: usr/bin/voidbr-xfce-tweaks:1602
+#: usr/local/bin/voidbr-xfce-tweaks:2314
 msgid "🪟 picom parado"
 msgstr "🪟 picom stopped"
 
-#: usr/bin/voidbr-xfce-tweaks:1606
+#: usr/local/bin/voidbr-xfce-tweaks:2318
 msgid "compositor do xfwm4"
 msgstr "xfwm4 compositor"
 
-#: usr/bin/voidbr-xfce-tweaks:1607
+#: usr/local/bin/voidbr-xfce-tweaks:2319
 msgid "sem compositor"
 msgstr "no compositor"
 
-#: usr/bin/voidbr-xfce-tweaks:1608
+#: usr/local/bin/voidbr-xfce-tweaks:2320
 #, python-format
 msgid "última decisão do voidbr-picom: %s"
 msgstr "last voidbr-picom decision: %s"
 
-#: usr/bin/voidbr-xfce-tweaks:1613
+#: usr/local/bin/voidbr-xfce-tweaks:2327
 msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
 msgstr "↩️ VoidBR default values loaded. Click ✅ Apply."
 
-#: usr/bin/voidbr-xfce-tweaks:1628
+#: usr/local/bin/voidbr-xfce-tweaks:2339
+msgid "🔵 Valores padrão do XFCE carregados (painéis e papel de parede ficam como estão). Clique em ✅ Aplicar."
+msgstr "🔵 XFCE default values loaded (panels and wallpaper stay as they are). Click ✅ Apply."
+
+#: usr/local/bin/voidbr-xfce-tweaks:2373
 msgid "⏳ Aplicando…"
 msgstr "⏳ Applying…"
 
-#: usr/bin/voidbr-xfce-tweaks:1646
+#: usr/local/bin/voidbr-xfce-tweaks:2391
 #, python-format
 msgid "visual Mac: %s"
 msgstr "Mac look: %s"
 
-#: usr/bin/voidbr-xfce-tweaks:1665
+#: usr/local/bin/voidbr-xfce-tweaks:2410
 #, python-format
 msgid "escala: %s"
 msgstr "scale: %s"
 
-#: usr/bin/voidbr-xfce-tweaks:1723
+#: usr/local/bin/voidbr-xfce-tweaks:2473
 msgid "✅ Aplicado."
 msgstr "✅ Applied."
 
-#: usr/bin/voidbr-xfce-tweaks:1725
+#: usr/local/bin/voidbr-xfce-tweaks:2475
 msgid "🔐 Tela de login: esperando a senha de administrador…"
 msgstr "🔐 Login screen: waiting for the administrator password…"
 
-#: usr/bin/voidbr-xfce-tweaks:1776
+#: usr/local/bin/voidbr-xfce-tweaks:2526
 msgid "Padrão do sistema"
 msgstr "System default"
 
-#: usr/bin/voidbr-xfce-tweaks:1785
+#: usr/local/bin/voidbr-xfce-tweaks:2535
 msgid "🔤 Aparência"
 msgstr "🔤 Appearance"
 
-#: usr/bin/voidbr-xfce-tweaks:1788
+#: usr/local/bin/voidbr-xfce-tweaks:2538
 msgid "Fonte do VoidBR XFCE Tweaks (o tamanho continua nos botões A− / A+). Escolha olhando o exemplo e clique em Salvar."
 msgstr "VoidBR XFCE Tweaks font (the size stays on the A− / A+ buttons). Choose by looking at the sample and click Save."
 
-#: usr/bin/voidbr-xfce-tweaks:1805
+#: usr/local/bin/voidbr-xfce-tweaks:2555
 msgid ""
 "Efeitos, transparências, mosaico e Visual Mac.\n"
 "0123456789  áéíóú çãõ  ABC abc"
@@ -390,38 +614,40 @@ msgstr ""
 "Effects, transparency, tiling and Mac look.\n"
 "0123456789  áéíóú çãõ  ABC abc"
 
-#: usr/bin/voidbr-xfce-tweaks:1825
+#: usr/local/bin/voidbr-xfce-tweaks:2575
 #, python-format
 msgid "Em uso agora: <b>%s</b>"
 msgstr "In use now: <b>%s</b>"
 
-#: usr/bin/voidbr-xfce-tweaks:1826
+#: usr/local/bin/voidbr-xfce-tweaks:2576
 msgid "padrão do sistema"
 msgstr "system default"
 
-#: usr/bin/voidbr-xfce-tweaks:1835
+#: usr/local/bin/voidbr-xfce-tweaks:2585
 #, python-format
 msgid "❌ Não foi possível salvar: %s"
 msgstr "❌ Could not save: %s"
 
-#: usr/bin/voidbr-xfce-tweaks:1842
+#: usr/local/bin/voidbr-xfce-tweaks:2592
 msgid "❌ Cancelar"
 msgstr "❌ Cancel"
 
-#: usr/bin/voidbr-xfce-tweaks:1845
+#: usr/local/bin/voidbr-xfce-tweaks:2595
 msgid "💾 Salvar"
 msgstr "💾 Save"
 
-#: usr/bin/voidbr-xfce-tweaks:1860
+#: usr/local/bin/voidbr-xfce-tweaks:2610
 msgid ""
-"Ajustes visuais do VoidBR XFCE:\n"
-"picom, transparências, cortile, tema da moldura\n"
+"Ajustes do VoidBR XFCE:\n"
+"picom, transparências, cortile, janelas, aparência,\n"
+"painel, papel de parede, teclado, áreas de trabalho,\n"
 "Visual Mac (X11 e Wayland), escala, idioma e região."
 msgstr ""
-"VoidBR XFCE visual settings:\n"
-"picom, transparency, cortile, window frame theme\n"
+"VoidBR XFCE settings:\n"
+"picom, transparency, cortile, windows, appearance,\n"
+"panel, wallpaper, keyboard, workspaces,\n"
 "Mac look (X11 and Wayland), scale, language and region."
 
-#: usr/bin/voidbr-xfce-tweaks:1899
+#: usr/local/bin/voidbr-xfce-tweaks:2650
 msgid "fonte voltou ao padrão do sistema"
 msgstr "font reset to the system default"
