@@ -3,7 +3,7 @@
 #
 #   voidbr-xfce-tweaks
 #   Created: sáb 24 out 2026 12:40:00 -04
-#   Altered: qua 16 dez 2026 07:23:00 -04
+#   Altered: qui 17 dez 2026 23:34:12 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, ChiliLinux Development Team <https://chililinux.com> <https://github.com/chililinux>
@@ -75,6 +75,12 @@
 #     que é do labwc vai para o rc.xml dele. Essas abas gravam só o que mudou.
 #     Botão "🔵 Padrão XFCE": os padrões do próprio XFCE (sem Visual Mac, sem
 #     transparências, compositor do xfwm4).
+#   - v2.1 (2026-12-18): O --corrigir (login) dá o papel de parede a todo
+#     monitor ligado que ainda não tem um. O xfdesktop guarda o papel por nome
+#     de monitor e o skel só traz Virtual-1, VGA-1 e HDMI-1: em outro monitor
+#     (eDP-1, DP-1, HDMI-A-1...) ele caía no padrão do XFCE, por exemplo depois
+#     da atualização com "[t]odas". Copia do monitor que já tem papel (o do skel
+#     ou o escolhido pela pessoa) e nunca mexe em monitor já configurado.
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -143,7 +149,7 @@ gettext.bindtextdomain("voidbr-xfce-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-xfce-tweaks")
 _ = gettext.gettext
 
-VERSAO = "2.0"
+VERSAO = "2.1"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
 CACHE = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
@@ -1375,6 +1381,66 @@ def escala_no_login():
     return None
 
 
+# Propriedades de cada área de trabalho do xfdesktop e o tipo delas no xfconf
+PAPEL_PROPS = {
+    "color-style": "int", "image-style": "int", "image-path": "string",
+    "last-image": "string", "backdrop-cycle-enable": "bool",
+    "backdrop-cycle-timer": "uint", "backdrop-cycle-period": "int",
+    "backdrop-cycle-random-order": "bool", "rgba1": None, "rgba2": None,
+}
+
+
+def _monitores_ligados():
+    """Nomes dos monitores ligados, como o xfdesktop usa (monitor<nome>)."""
+    if sessao_wayland():
+        return [nome for nome, _escala in _wlr_saidas()]
+    r = rodar(["xrandr", "--listmonitors"], timeout=5)
+    if not r or r.returncode != 0:
+        return []
+    # " 0: +*Virtual-1 1280/325x800/203+0+0  Virtual-1": o nome é o último campo
+    return [linha.split()[-1] for linha in r.stdout.splitlines()[1:] if linha.split()]
+
+
+def papel_monitores_novos():
+    """Dá papel de parede a cada monitor ligado que ainda não tem um.
+
+    O xfdesktop guarda o papel por nome de monitor (/backdrop/screen0/monitor<nome>).
+    Monitor sem nada gravado mostra o padrão do XFCE. Copia as propriedades do
+    primeiro monitor que já tem papel (o do skel ou o escolhido pela pessoa).
+    Nunca mexe em monitor que já tem papel. Devolve os monitores acertados.
+    """
+    lista = (_xfconf(["-c", "xfce4-desktop", "-l"]) or "").split()
+    tem_papel = {}
+    for prop in lista:
+        m = re.match(r"^/backdrop/screen0/monitor([^/]+)/workspace\d+/last-image$", prop)
+        if m:
+            tem_papel.setdefault(m.group(1), True)
+    modelo = next(iter(tem_papel), None)
+    feitos = []
+    for nome in _monitores_ligados():
+        if nome in tem_papel:
+            continue
+        base = f"/backdrop/screen0/monitor{nome}"
+        if modelo:
+            origem = f"/backdrop/screen0/monitor{modelo}/"
+            for prop in lista:
+                if not prop.startswith(origem):
+                    continue
+                resto = prop[len(origem):]
+                tipo = PAPEL_PROPS.get(resto.rsplit("/", 1)[-1])
+                valor = xfconf_ler("xfce4-desktop", prop)
+                if tipo and valor is not None:
+                    if tipo == "bool":
+                        valor = valor.lower()
+                    xfconf_gravar("xfce4-desktop", f"{base}/{resto}", tipo, valor)
+        else:
+            xfconf_gravar("xfce4-desktop", f"{base}/workspace0/image-style", "int", 5)
+            xfconf_gravar("xfce4-desktop", f"{base}/workspace0/last-image", "string",
+                          PAPEL_VOIDBR)
+        feitos.append(nome)
+    return feitos
+
+
 def corrigir_sessao():
     """Acerta estados quebrados que a atualização (--only-new) não alcança.
 
@@ -1459,6 +1525,10 @@ def corrigir_sessao():
         if atual is not None and atual != esquema:
             gsettings_gravar("color-scheme", esquema)
             feitos.append(f"gsettings: color-scheme {atual} -> {esquema}")
+
+    # 7) monitor sem papel de parede (nome fora do skel): copia do que já tem
+    for nome in papel_monitores_novos():
+        feitos.append(f"papel de parede: monitor {nome}")
     return feitos
 
 
