@@ -3,7 +3,7 @@
 #
 #   voidbr-xfce-tweaks
 #   Created: sáb 24 out 2026 12:40:00 -04
-#   Altered: qui 17 dez 2026 23:34:12 -04
+#   Altered: dom 20 dez 2026 06:51:45 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, ChiliLinux Development Team <https://chililinux.com> <https://github.com/chililinux>
@@ -81,6 +81,10 @@
 #     (eDP-1, DP-1, HDMI-A-1...) ele caía no padrão do XFCE, por exemplo depois
 #     da atualização com "[t]odas". Copia do monitor que já tem papel (o do skel
 #     ou o escolhido pela pessoa) e nunca mexe em monitor já configurado.
+#   - v2.2 (2026-12-20): Aba "Tela de login": Testar e Aplicar próprios na barra
+#     de baixo, só nessa aba; a barra daqui (Usuário, Perfis, Padrão…, Aplicar)
+#     some lá, como no "Idioma e região". O ✅ Aplicar geral não troca mais a tela
+#     de login (com o voidbr-sddm-themes 1.6 e o voidbr-utils 1.3).
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -149,7 +153,7 @@ gettext.bindtextdomain("voidbr-xfce-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-xfce-tweaks")
 _ = gettext.gettext
 
-VERSAO = "2.1"
+VERSAO = "2.2"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
 CACHE = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
@@ -1839,16 +1843,17 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             print(_("aba %s desligada: %s") % (_("🌐 Idioma e região"), erro), file=sys.stderr)
         # aba "Tela de login": vem do voidbr-sddm-themes (só aparece se ele estiver instalado)
         self.aba_login = None
+        self.pagina_login = None
         try:
             sys.path.insert(0, "/usr/lib/voidbr")
             import voidbr_sddm_aba
-            try:
+            try:  # Testar e Aplicar próprios, na barra de baixo (só nesta aba)
+                self.aba_login = voidbr_sddm_aba.criar_aba(self, barra_fora=True)
+            except TypeError:  # voidbr-sddm-themes antigo: o ✅ Aplicar geral troca a tela de login
                 self.aba_login = voidbr_sddm_aba.criar_aba(self, com_botao=False)
-            except TypeError:  # voidbr-sddm-themes antigo: a aba vem com o botão próprio
-                self.aba_login = voidbr_sddm_aba.criar_aba(self)
             rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
             rolagem.set_child(self.aba_login)
-            self.abas.append_page(rolagem, Gtk.Label(label=_("🔐 Tela de login")))
+            self.pagina_login = self.abas.append_page(rolagem, Gtk.Label(label=_("🔐 Tela de login")))
             self.abas.set_scrollable(True)
         except ImportError:
             pass  # sem o voidbr-sddm-themes: o app segue sem a aba
@@ -1885,9 +1890,18 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         linha.append(self.botao_padrao)
         linha.append(self.botao_aplicar)
         caixa.append(linha)
-        # na aba "Idioma e região" cada parte tem o próprio botão: a barra daqui some lá
+        # aba "Tela de login": Testar e Aplicar próprios, aqui embaixo, só nessa aba
+        pag_login = self.pagina_login
+        if self.aba_login is not None and hasattr(self.aba_login, "instalar"):
+            self.aba_login.instalar(self.abas, pag_login, caixa)
+        else:
+            pag_login = None  # aba antiga: o ✅ Aplicar daqui troca a tela de login
+        # nas abas "Idioma e região" e "Tela de login" os botões são outros: a barra daqui some
         try:
-            voidbr_regiao_aba.esconder_na_aba(self.abas, self.pagina_teclado, linha)
+            paginas = [self.pagina_teclado, pag_login]
+            if tuple(int(x) for x in getattr(voidbr_regiao_aba, "VERSAO", "0").split(".")) < (1, 3):
+                paginas = self.pagina_teclado  # voidbr-utils antigo: só uma aba
+            voidbr_regiao_aba.esconder_na_aba(self.abas, paginas, linha)
         except (NameError, AttributeError):
             pass  # sem a aba, ou voidbr-utils antigo
 
